@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { PUMP_URL } from "@/lib/docs";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@solana/wallet-adapter-react-ui";
 
@@ -96,7 +97,7 @@ export default function Header() {
                     onClick={() => setIsStakeDropdownOpen(false)}
                   >
                     <div className="flex items-center gap-3">
-                      <span className="text-green-500 font-bold">$GEN</span>
+                      <span className="text-green-500 font-bold">$GENERATE</span>
                       <span className="text-sm text-gray-500">Stake Now</span>
                     </div>
                     <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -140,15 +141,15 @@ export default function Header() {
                     </svg>
                   </a>
                   <a
-                    href="https://pump.fun/coin/7uerT1tMCury3t6HHhAMbBmq7t75dP9H4T9ug8AKpump"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={PUMP_URL || "/docs/token/"}
+                    target={PUMP_URL ? "_blank" : undefined}
+                    rel={PUMP_URL ? "noopener noreferrer" : undefined}
                     className="flex items-center justify-between px-4 py-3 text-gray-300 hover:text-white hover:bg-[#1c2147] transition-colors"
                     onClick={() => setIsTokensDropdownOpen(false)}
                   >
                     <div className="flex items-center gap-3">
-                      <span className="text-green-500 font-bold">$GEN</span>
-                      <span className="text-sm text-gray-500">Pump.fun</span>
+                      <span className="text-green-500 font-bold">$GENERATE</span>
+                      <span className="text-sm text-gray-500">{PUMP_URL ? "Pump.fun" : "CA soon"}</span>
                     </div>
                     <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -294,7 +295,7 @@ export default function Header() {
                 onClick={closeMobileMenu}
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-green-500 font-bold">$GEN</span>
+                  <span className="text-green-500 font-bold">$GENERATE</span>
                   <span className="text-sm text-gray-500">Stake Now</span>
                 </div>
                 <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -322,15 +323,15 @@ export default function Header() {
                 </svg>
               </a>
               <a
-                href="https://pump.fun/coin/7uerT1tMCury3t6HHhAMbBmq7t75dP9H4T9ug8AKpump"
-                target="_blank"
-                rel="noopener noreferrer"
+                href={PUMP_URL || "/docs/token/"}
+                target={PUMP_URL ? "_blank" : undefined}
+                rel={PUMP_URL ? "noopener noreferrer" : undefined}
                 className="flex items-center justify-between py-2 text-gray-300"
                 onClick={closeMobileMenu}
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-green-500 font-bold">$GEN</span>
-                  <span className="text-sm text-gray-500">Pump.fun</span>
+                  <span className="text-green-500 font-bold">$GENERATE</span>
+                  <span className="text-sm text-gray-500">{PUMP_URL ? "Pump.fun" : "CA soon"}</span>
                 </div>
                 <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />

@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import DocsShell from "@/components/docs/DocsShell";
 import { H2 } from "@/components/docs/Bits";
-import { CHART_URL, JUP_URL, PAGES, PUMP_URL, SOLSCAN_URL } from "@/lib/docs";
+import { CHART_URL, GEN_CA, JUP_URL, PAGES, PUMP_URL, SOLSCAN_URL } from "@/lib/docs";
 
 export const metadata: Metadata = {
   title: "Related Links · Generative Intelligence Docs",
-  description: "Official Generative Intelligence and $GEN links.",
+  description: "Official Generative Intelligence and $GENERATE links.",
 };
 
 const page = PAGES[5];
@@ -21,17 +21,21 @@ export default function Links() {
       <H2 id="app">App</H2>
       <div className="docs-cards">
         <Link className="docs-card" href="/create/"><div className="k">BUILD</div><h4>Generator</h4><p>Describe an idea and generate it.</p></Link>
-        <Link className="docs-card" href="/stake/"><div className="k">STAKE</div><h4>Staking</h4><p>$GEN staking status.</p></Link>
+        <Link className="docs-card" href="/stake/"><div className="k">STAKE</div><h4>Staking</h4><p>$GENERATE staking status.</p></Link>
         <Link className="docs-card" href="/"><div className="k">LEARN</div><h4>Docs</h4><p>You are here.</p></Link>
       </div>
 
       <H2 id="market">Market</H2>
-      <div className="docs-cards">
-        {out(JUP_URL, "SWAP", "Jupiter", "Buy or sell $GEN.")}
-        {out(PUMP_URL, "LAUNCH", "pump.fun", "The $GEN launch page.")}
-        {out(CHART_URL, "CHART", "DexScreener", "Live price and pairs.")}
-        {out(SOLSCAN_URL, "EXPLORER", "Solscan", "Holders, supply and transfers.")}
-      </div>
+      {GEN_CA ? (
+        <div className="docs-cards">
+          {out(JUP_URL, "SWAP", "Jupiter", "Buy or sell $GENERATE.")}
+          {out(PUMP_URL, "LAUNCH", "pump.fun", "The $GENERATE launch page.")}
+          {out(CHART_URL, "CHART", "DexScreener", "Live price and pairs.")}
+          {out(SOLSCAN_URL, "EXPLORER", "Solscan", "Holders, supply and transfers.")}
+        </div>
+      ) : (
+        <p>Market links go live with the $GENERATE contract address. See <Link className="link" href="/docs/token/">Token $GENERATE</Link>.</p>
+      )}
 
       <H2 id="brand">Brand assets</H2>
       <p>The pixel <strong>G</strong> is the official Generative Intelligence logo. Please use these files as they are: no recolouring, stretching or added effects.</p>

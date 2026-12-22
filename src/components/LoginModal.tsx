@@ -12,7 +12,7 @@ interface LoginModalProps {
 
 /**
  * Shown when a connected wallet presses Generate. Generation is not open yet,
- * so this says so plainly and shows the wallet's $GEN balance. It never asks
+ * so this says so plainly and shows the wallet's $GENERATE balance. It never asks
  * for an email, a password or anything secret.
  */
 export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
@@ -24,6 +24,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
     if (!isOpen || !addr) return;
     let live = true;
     getGenBalance(addr).then((b) => live && setBalance(b)).catch(() => live && setBalance(null));
+    // b === null means no $GENERATE CA is set yet
     return () => { live = false; };
   }, [isOpen, addr]);
 
@@ -58,8 +59,8 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
               <div className="mt-1 font-mono text-sm text-white">{addr ? `${addr.slice(0, 4)}…${addr.slice(-4)}` : "Not connected"}</div>
             </div>
             <div className="rounded-xl border border-[#1c2147] bg-[#060925] p-3">
-              <div className="text-[11px] uppercase tracking-wider text-[#6d71a0]">$GEN balance</div>
-              <div className="mt-1 font-mono text-sm text-[#fff4cf]">{balance === null ? "…" : balance.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
+              <div className="text-[11px] uppercase tracking-wider text-[#6d71a0]">$GENERATE balance</div>
+              <div className="mt-1 font-mono text-sm text-[#fff4cf]">{balance === null ? "CA soon" : balance.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
             </div>
           </div>
           <div className="mt-6 flex flex-col gap-2 sm:flex-row">

@@ -74,7 +74,7 @@ export default function StakeModal({ isOpen, onClose, onStake, walletBalance }: 
       <div className="relative bg-[#090c24] border border-[#2a3166] rounded-t-2xl sm:rounded-2xl w-full sm:max-w-md sm:mx-4 overflow-hidden max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between p-4 sm:p-6 border-b border-[#2a3166] sticky top-0 bg-[#090c24]">
-          <h2 className="text-lg sm:text-xl font-bold text-white">Stake $GEN</h2>
+          <h2 className="text-lg sm:text-xl font-bold text-white">Stake $GENERATE</h2>
           <button onClick={handleClose} disabled={isStaking} className="text-gray-500 hover:text-white transition-colors p-1 disabled:opacity-50">
             <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -102,7 +102,7 @@ export default function StakeModal({ isOpen, onClose, onStake, walletBalance }: 
           <div className="flex items-center justify-between mb-3 sm:mb-4">
             <span className="text-gray-500 text-xs sm:text-sm">Available Balance</span>
             <span className="text-white font-medium text-sm sm:text-base">
-              {walletBalance.toLocaleString(undefined, { maximumFractionDigits: 2 })} $GEN
+              {walletBalance.toLocaleString(undefined, { maximumFractionDigits: 2 })} $GENERATE
             </span>
           </div>
 
@@ -137,7 +137,7 @@ export default function StakeModal({ isOpen, onClose, onStake, walletBalance }: 
             <div className="flex items-center justify-between">
               <span className="text-gray-500 text-xs sm:text-sm">Est. Daily Rewards</span>
               <span className="text-white font-medium text-sm sm:text-base">
-                {amount ? ((parseFloat(amount) * 0.05) / 365).toFixed(4) : "0.0000"} $GEN
+                {amount ? ((parseFloat(amount) * 0.05) / 365).toFixed(4) : "0.0000"} $GENERATE
               </span>
             </div>
           </div>
@@ -161,7 +161,7 @@ export default function StakeModal({ isOpen, onClose, onStake, walletBalance }: 
                 Staking...
               </>
             ) : (
-              "Stake $GEN"
+              "Stake $GENERATE"
             )}
           </button>
         </div>

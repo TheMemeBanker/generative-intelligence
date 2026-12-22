@@ -17,10 +17,10 @@ export default function TokenBalance({ balance, cost }: TokenBalanceProps) {
         <span className="text-orange-500 font-semibold text-lg">Cost Information</span>
       </div>
       <p className="text-gray-300 text-base mb-2">
-        Generating your app will cost <span className="text-orange-400 font-semibold">{cost} $GEN</span> tokens.
+        Generating your app will cost <span className="text-orange-400 font-semibold">{cost} $GENERATE</span> tokens.
       </p>
       <p className="text-gray-400 text-base">
-        Your current balance is <span className="text-orange-400 font-semibold">{balance} $GEN</span>.
+        Your current balance is <span className="text-orange-400 font-semibold">{balance} $GENERATE</span>.
       </p>
     </div>
   );

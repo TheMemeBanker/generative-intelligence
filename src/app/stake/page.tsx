@@ -353,7 +353,7 @@ export default function StakePage() {
 
             {/* Description */}
             <p className="text-gray-400 text-base sm:text-lg mb-10 max-w-md mx-auto leading-relaxed">
-              We&apos;re crafting something extraordinary. Stake your <span className="text-orange-400 font-semibold">$GEN</span> tokens to transmute them into <span className="text-purple-400 font-semibold">$ALCH</span> rewards through our exclusive partnership with Alchemist AI.
+              We&apos;re crafting something extraordinary. Stake your <span className="text-orange-400 font-semibold">$GENERATE</span> tokens to transmute them into <span className="text-purple-400 font-semibold">$ALCH</span> rewards through our exclusive partnership with Alchemist AI.
             </p>
 
             {/* Features Preview */}
@@ -362,7 +362,7 @@ export default function StakePage() {
                 <div className="w-12 h-12 mx-auto mb-4 bg-gradient-to-br from-orange-500/20 to-orange-600/10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                   <StakingIcon className="w-6 h-6" />
                 </div>
-                <h3 className="text-white font-semibold text-sm mb-1.5">Stake $GEN</h3>
+                <h3 className="text-white font-semibold text-sm mb-1.5">Stake $GENERATE</h3>
                 <p className="text-gray-500 text-xs leading-relaxed">Secure your tokens in our protocol</p>
               </div>
 
@@ -422,7 +422,7 @@ export default function StakePage() {
                 height={22}
                 className="rounded-full"
               />
-              <span className="text-orange-400 text-sm font-medium">$GEN</span>
+              <span className="text-orange-400 text-sm font-medium">$GENERATE</span>
             </div>
 
             <ConnectionLine />

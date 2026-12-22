@@ -1,13 +1,14 @@
 // Single source for the docs sidebar, search index and prev/next links.
-export const GEN_CA = "7uerT1tMCury3t6HHhAMbBmq7t75dP9H4T9ug8AKpump"; // verified on-chain 2026-12-22: Token-2022 "Generative Intelligence"/GEN, 6 dec, mint+freeze authority revoked
-export const PUMP_URL = `https://pump.fun/coin/${GEN_CA}`;
-export const JUP_URL = `https://jup.ag/swap/SOL-${GEN_CA}`;
-export const CHART_URL = `https://dexscreener.com/solana/${GEN_CA}`;
-export const SOLSCAN_URL = `https://solscan.io/token/${GEN_CA}`;
+// $GENERATE contract address. Empty = "CA coming soon" everywhere on the site.
+export const GEN_CA = "";
+export const PUMP_URL = GEN_CA ? `https://pump.fun/coin/${GEN_CA}` : "";
+export const JUP_URL = GEN_CA ? `https://jup.ag/swap/SOL-${GEN_CA}` : "";
+export const CHART_URL = GEN_CA ? `https://dexscreener.com/solana/${GEN_CA}` : "";
+export const SOLSCAN_URL = GEN_CA ? `https://solscan.io/token/${GEN_CA}` : "";
 
 export type Icon = "wand" | "rocket" | "flask" | "bolt" | "coins" | "link";
 export type TocItem = { id: string; label: string };
-export type DocPage = { href: string; title: string; icon: Icon; external?: boolean; toc: TocItem[] };
+export type DocPage = { href: string; title: string; nav?: string; icon: Icon; external?: boolean; toc: TocItem[] };
 
 export const PAGES: DocPage[] = [
   {
@@ -45,7 +46,8 @@ export const PAGES: DocPage[] = [
   { href: "/create/", title: "Generate Now!", icon: "bolt", external: true, toc: [] },
   {
     href: "/docs/token/",
-    title: "Token $GEN",
+    title: "Token $GENERATE",
+    nav: "$GENERATE",
     icon: "coins",
     toc: [
       { id: "contract", label: "Contract address" },

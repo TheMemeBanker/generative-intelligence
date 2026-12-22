@@ -10,16 +10,22 @@ import BN from "bn.js";
 // Your Streamflow staking pool ID
 export const STAKING_POOL_ID = "3utHzQgUhQjYR7UUGmW9CEPKuVcBzbH5uHRHG4niB56Z";
 
-// $GEN token mint address
-export const GEN_TOKEN_MINT = "7uerT1tMCury3t6HHhAMbBmq7t75dP9H4T9ug8AKpump";
+// $GENERATE token mint address
+export { GEN_CA as GEN_TOKEN_MINT } from "@/lib/docs";
+import { GEN_CA } from "@/lib/docs";
 
-// Token-2022 program ID (Token Extensions) - $GEN uses this program
+function genMint(): PublicKey {
+  if (!GEN_CA) throw new Error("$GENERATE contract address is not set yet");
+  return new PublicKey(GEN_CA);
+}
+
+// Token-2022 program ID (Token Extensions) - $GENERATE uses this program
 export const TOKEN_2022_PROGRAM_ID = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb";
 
 // Streamflow staking URL (fallback)
 export const STREAMFLOW_STAKING_URL = `https://app.streamflow.finance/staking/solana/mainnet/${STAKING_POOL_ID}`;
 
-// Token decimals for $GEN (pump.fun tokens are 6 decimals)
+// Token decimals for $GENERATE (pump.fun tokens are 6 decimals)
 const TOKEN_DECIMALS = 6;
 const DECIMAL_MULTIPLIER = Math.pow(10, TOKEN_DECIMALS);
 
@@ -76,7 +82,7 @@ export function useStreamflowStaking(): UseStreamflowStakingReturn {
     }
   }, [connection.rpcEndpoint]);
 
-  // Fetch user's $GEN balance using server-side API to avoid CORS issues
+  // Fetch user's $GENERATE balance using server-side API to avoid CORS issues
   const fetchUserBalance = useCallback(async (): Promise<number> => {
     if (!publicKey) {
       console.log("No publicKey available");
@@ -84,7 +90,7 @@ export function useStreamflowStaking(): UseStreamflowStakingReturn {
     }
 
     const walletAddress = publicKey.toString();
-    console.log("=== FETCHING $GEN BALANCE ===");
+    console.log("=== FETCHING $GENERATE BALANCE ===");
     console.log("Wallet:", walletAddress);
 
     // Client-side balance read (was an /api/balance route; now static-friendly via public RPC)
@@ -103,7 +109,7 @@ export function useStreamflowStaking(): UseStreamflowStakingReturn {
     if (connection) {
       console.log("Trying connection object fallback...");
       try {
-        const tokenMint = new PublicKey(GEN_TOKEN_MINT);
+        const tokenMint = genMint();
         const accounts = await connection.getParsedTokenAccountsByOwner(
           publicKey,
           { mint: tokenMint }
@@ -123,7 +129,7 @@ export function useStreamflowStaking(): UseStreamflowStakingReturn {
       }
     }
 
-    console.log("=== NO $GEN BALANCE FOUND ===");
+    console.log("=== NO $GENERATE BALANCE FOUND ===");
     return 0;
   }, [publicKey, connection]);
 
@@ -260,11 +266,11 @@ export function useStreamflowStaking(): UseStreamflowStakingReturn {
       const result = await client.stake(
         {
           stakePool: new PublicKey(STAKING_POOL_ID),
-          stakePoolMint: new PublicKey(GEN_TOKEN_MINT),
+          stakePoolMint: genMint(),
           amount: amountBN,
           duration: new BN(24 * 60 * 60), // Minimum 1 day duration
           nonce,
-          tokenProgramId: new PublicKey(TOKEN_2022_PROGRAM_ID), // $GEN uses Token-2022
+          tokenProgramId: new PublicKey(TOKEN_2022_PROGRAM_ID), // $GENERATE uses Token-2022
         },
         {
           invoker: wallet.adapter as any,
@@ -298,10 +304,10 @@ export function useStreamflowStaking(): UseStreamflowStakingReturn {
       const result = await client.unstake(
         {
           stakePool: new PublicKey(STAKING_POOL_ID),
-          stakePoolMint: new PublicKey(GEN_TOKEN_MINT),
+          stakePoolMint: genMint(),
           nonce: entry.nonce,
           shouldClose: true,
-          tokenProgramId: new PublicKey(TOKEN_2022_PROGRAM_ID), // $GEN uses Token-2022
+          tokenProgramId: new PublicKey(TOKEN_2022_PROGRAM_ID), // $GENERATE uses Token-2022
         },
         {
           invoker: wallet.adapter as any,
@@ -344,12 +350,12 @@ export function useStreamflowStaking(): UseStreamflowStakingReturn {
       const result = await client.claimRewards(
         {
           stakePool: new PublicKey(STAKING_POOL_ID),
-          stakePoolMint: new PublicKey(GEN_TOKEN_MINT),
+          stakePoolMint: genMint(),
           depositNonce: entry.nonce,
           rewardPoolNonce: rewardPool.account.nonce || 0,
-          rewardMint: new PublicKey(GEN_TOKEN_MINT),
+          rewardMint: genMint(),
           rewardPoolType: "fixed",
-          tokenProgramId: new PublicKey(TOKEN_2022_PROGRAM_ID), // $GEN uses Token-2022
+          tokenProgramId: new PublicKey(TOKEN_2022_PROGRAM_ID), // $GENERATE uses Token-2022
         },
         {
           invoker: wallet.adapter as any,

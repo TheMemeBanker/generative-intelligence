@@ -175,7 +175,7 @@ export default function ManageStakeModal({
               <div className="flex items-center justify-between mb-3 sm:mb-4">
                 <span className="text-gray-500 text-xs sm:text-sm">Currently Staked</span>
                 <span className="text-white font-medium text-sm sm:text-base">
-                  {stakedAmount.toLocaleString(undefined, { maximumFractionDigits: 2 })} $GEN
+                  {stakedAmount.toLocaleString(undefined, { maximumFractionDigits: 2 })} $GENERATE
                 </span>
               </div>
 
@@ -227,7 +227,7 @@ export default function ManageStakeModal({
                     Unstaking...
                   </>
                 ) : (
-                  "Unstake $GEN"
+                  "Unstake $GENERATE"
                 )}
               </button>
             </>
@@ -237,7 +237,7 @@ export default function ManageStakeModal({
               <div className="bg-[#03051a] rounded-xl p-4 sm:p-6 mb-4 sm:mb-6 text-center">
                 <p className="text-gray-500 text-xs sm:text-sm mb-1 sm:mb-2">Available Rewards</p>
                 <p className="text-2xl sm:text-3xl font-bold text-orange-500">
-                  {pendingRewards.toLocaleString(undefined, { maximumFractionDigits: 4 })} $GEN
+                  {pendingRewards.toLocaleString(undefined, { maximumFractionDigits: 4 })} $GENERATE
                 </p>
               </div>
 

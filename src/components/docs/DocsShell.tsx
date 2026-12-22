@@ -35,7 +35,7 @@ function Nav({ path, onGo }: { path: string; onGo?: () => void }) {
           <div key={p.href}>
             <Link href={p.href} onClick={onGo} aria-current={here ? "page" : undefined}>
               <DocIcon name={p.icon} />
-              {p.title}
+              {p.nav ?? p.title}
               {p.external ? <span className="tail"><Ext /></span> : kids ? <span className="tail"><Chev open={here} /></span> : null}
             </Link>
             {here && kids && (
@@ -199,8 +199,8 @@ export default function DocsShell({ title, icon, lede, toc, banner, children }: 
         <aside className="docs-side">
           <Nav path={path} />
           <div className="docs-side-card">
-            <div style={{ fontWeight: 700, color: "var(--d-ink)" }}>$GEN contract</div>
-            <div className="ca">{GEN_CA}</div>
+            <div style={{ fontWeight: 700, color: "var(--d-ink)" }}>$GENERATE contract</div>
+            {GEN_CA ? <div className="ca">{GEN_CA}</div> : <div style={{ marginTop: 6, lineHeight: 1.5 }}><span style={{ color: "var(--d-ember-2)", fontWeight: 600 }}>Coming soon.</span> Only trust the address posted on this site.</div>}
             <Link href="/docs/token/" style={{ display: "inline-block", marginTop: 10, color: "var(--d-azure-2)", fontWeight: 600 }}>Token details →</Link>
           </div>
         </aside>
@@ -228,7 +228,7 @@ export default function DocsShell({ title, icon, lede, toc, banner, children }: 
       </div>
 
       <footer className="docs-foot">
-        Generative Intelligence <b>·</b> $GEN on Solana <b>·</b> Nothing here is financial advice.
+        Generative Intelligence <b>·</b> $GENERATE on Solana <b>·</b> Nothing here is financial advice.
       </footer>
       {search && <Search onClose={closeSearch} />}
     </div>

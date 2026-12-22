@@ -1,13 +1,14 @@
-// Client-side $GEN balance read. Ported from the former /api/balance route so the
+// Client-side $GENERATE balance read. Ported from the former /api/balance route so the
 // site can be fully static (GitHub Pages). Uses keyless, CORS-friendly public RPCs —
 // no secrets, no server needed.
-const GEN_TOKEN_MINT = "7uerT1tMCury3t6HHhAMbBmq7t75dP9H4T9ug8AKpump";
+import { GEN_CA as GEN_TOKEN_MINT } from "@/lib/docs";
 const RPC_ENDPOINTS = [
   "https://api.mainnet-beta.solana.com",
   "https://rpc.ankr.com/solana",
 ];
 
-export async function getGenBalance(wallet: string): Promise<number> {
+export async function getGenBalance(wallet: string): Promise<number | null> {
+  if (!GEN_TOKEN_MINT) return null; // no CA set yet
   for (const rpcUrl of RPC_ENDPOINTS) {
     try {
       const response = await fetch(rpcUrl, {

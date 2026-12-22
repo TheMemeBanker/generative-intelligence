@@ -10,7 +10,7 @@ import { ICluster } from "@streamflow/common";
 import BN from "bn.js";
 import Link from "next/link";
 
-const GEN_TOKEN_MINT = "7uerT1tMCury3t6HHhAMbBmq7t75dP9H4T9ug8AKpump";
+import { GEN_CA as GEN_TOKEN_MINT } from "@/lib/docs";
 const TOKEN_2022_PROGRAM_ID = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb";
 
 export default function CreatePoolPage() {
@@ -24,6 +24,7 @@ export default function CreatePoolPage() {
   const [nonce, setNonce] = useState(() => Math.floor(Math.random() * 255));
 
   const handleCreatePool = async () => {
+    if (!GEN_TOKEN_MINT) { setError("No $GENERATE contract address is set yet."); return; }
     if (!connected || !publicKey || !wallet?.adapter) {
       setVisible(true);
       return;
@@ -43,7 +44,7 @@ export default function CreatePoolPage() {
 
       const poolResult = await client.createStakePool(
         {
-          mint: new PublicKey(GEN_TOKEN_MINT),
+          mint: new PublicKey(GEN_TOKEN_MINT || "11111111111111111111111111111111"),
           maxWeight: new BN(1_000_000_000), // 1x multiplier (scaled by 10^9)
           maxDuration: new BN(365 * 24 * 60 * 60), // 1 year max
           minDuration: new BN(24 * 60 * 60), // Minimum 1 day (required by Streamflow)
@@ -83,7 +84,7 @@ export default function CreatePoolPage() {
 
         <h1 className="text-3xl font-bold text-white mb-2">Create Staking Pool</h1>
         <p className="text-gray-400 mb-8">
-          Create a new Streamflow staking pool for $GEN with Token-2022 support.
+          Create a new Streamflow staking pool for $GENERATE with Token-2022 support.
         </p>
 
         <div className="bg-[#090c24] border border-[#2a3166] rounded-xl p-6 mb-6">
@@ -92,7 +93,7 @@ export default function CreatePoolPage() {
           <div className="space-y-3 text-sm">
             <div className="flex justify-between">
               <span className="text-gray-400">Token Mint:</span>
-              <span className="text-white font-mono text-xs">{GEN_TOKEN_MINT}</span>
+              <span className="text-white font-mono text-xs">{GEN_TOKEN_MINT || "Not set (CA coming soon)"}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-gray-400">Token Program:</span>
