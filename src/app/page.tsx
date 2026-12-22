@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import DocsShell from "@/components/docs/DocsShell";
-import { AzurisBanner, PipelineFigure } from "@/components/docs/Banner";
-import { Azuris, H2 } from "@/components/docs/Bits";
+import { AzarusBanner, PipelineFigure } from "@/components/docs/Banner";
+import { Azarus, H2 } from "@/components/docs/Bits";
 import { PAGES } from "@/lib/docs";
 
 export const metadata: Metadata = {
@@ -14,15 +14,15 @@ const page = PAGES[0];
 
 export default function Introduction() {
   return (
-    <DocsShell title="Introduction" icon={page.icon} toc={page.toc} lede="Welcome to Generative Intelligence." banner={<AzurisBanner />}>
+    <DocsShell title="Introduction" icon={page.icon} toc={page.toc} lede="Welcome to Generative Intelligence." banner={<AzarusBanner />}>
       <p>
         Every app starts as a sentence. <strong>Generative Intelligence</strong> takes that sentence, whether it&apos;s a game idea, a tool you
         wish existed or a weekend experiment, and turns it into working software. You describe it. GEN builds it. You don&apos;t write a line of code.
       </p>
-      <Azuris>
-        <b>Azuris</b> is the keeper of the lattice, the quiet watcher who appears throughout these docs. Look for this face when there is
+      <Azarus>
+        <b>Azarus</b> is the keeper of the lattice, the quiet watcher who appears throughout these docs. Look for this face when there is
         something worth remembering.
-      </Azuris>
+      </Azarus>
 
       <H2 id="what-it-is">What Generative Intelligence is</H2>
       <p>

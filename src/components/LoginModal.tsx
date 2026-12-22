@@ -41,7 +41,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
       <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-[#2a3166] bg-[#090c24] shadow-[0_30px_80px_rgba(0,0,0,0.6)]" onClick={(e) => e.stopPropagation()}>
         <div className="relative h-28 bg-[radial-gradient(ellipse_at_50%_40%,#1d2456,#0b0f2e_60%,#000416)] border-b border-[#1c2147]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/azuris.png" alt="" className="absolute left-1/2 top-3 -translate-x-1/2 h-24 w-auto rounded-md border border-[#2a3166] [image-rendering:pixelated]" />
+          <img src="/azarus.png" alt="" className="absolute left-1/2 top-3 -translate-x-1/2 h-24 w-auto rounded-md border border-[#2a3166] [image-rendering:pixelated]" />
           <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-lg text-[#a9acd0] hover:bg-[#1c2147] hover:text-white">
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><path d="M6 6l12 12M18 6 6 18" /></svg>
           </button>

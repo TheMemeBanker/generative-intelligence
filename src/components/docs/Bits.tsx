@@ -29,11 +29,11 @@ export function CopyCA({ ca }: { ca: string }) {
   );
 }
 
-export function Azuris({ children }: { children: React.ReactNode }) {
+export function Azarus({ children }: { children: React.ReactNode }) {
   return (
     <div className="docs-callout">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/azuris.png" alt="Azuris" />
+      <img src="/azarus.png" alt="Azarus" />
       <div>{children}</div>
     </div>
   );

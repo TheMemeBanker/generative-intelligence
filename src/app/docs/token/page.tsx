@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import DocsShell from "@/components/docs/DocsShell";
-import { Azuris, CopyCA, H2 } from "@/components/docs/Bits";
+import { Azarus, CopyCA, H2 } from "@/components/docs/Bits";
 import { CHART_URL, GEN_CA, JUP_URL, PAGES, PUMP_URL, SOLSCAN_URL } from "@/lib/docs";
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export default function Token() {
       <H2 id="contract">Contract address</H2>
       <p>This is the only official $GEN contract. Always check the full address before you buy.</p>
       <CopyCA ca={GEN_CA} />
-      <Azuris><b>Watch for fakes.</b> Copycat tokens reuse the name and ticker. If the address doesn&apos;t match the one above character for character, it isn&apos;t $GEN.</Azuris>
+      <Azarus><b>Watch for fakes.</b> Copycat tokens reuse the name and ticker. If the address doesn&apos;t match the one above character for character, it isn&apos;t $GEN.</Azarus>
 
       <H2 id="facts">On-chain facts</H2>
       <div className="docs-tablewrap">

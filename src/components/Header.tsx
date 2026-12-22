@@ -39,14 +39,14 @@ export default function Header() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-[#7389ff] bg-gradient-to-r from-[#121637] via-[#1d2456] to-[#26306e] shadow-[0_1px_24px_rgba(115,137,255,0.18)]">
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-transparent [border-image:linear-gradient(90deg,#7389ff_0%,#7389ff_62%,#ff8a3d_100%)_1] bg-gradient-to-r from-[#121637] via-[#1d2456] to-[#26306e] shadow-[0_1px_24px_rgba(115,137,255,0.18)]">
       {/* Main Header Bar */}
       <div className="max-w-[1400px] mx-auto px-4 md:px-6 lg:px-12">
         <div className="flex items-center justify-between h-14 md:h-16">
           {/* Left: Logo */}
           <Link href="/" className="flex items-center gap-2 md:gap-3" aria-label="Generative Intelligence home">
             <Image
-              src="/azuris.png"
+              src="/azarus.png"
               alt=""
               width={36}
               height={36}
@@ -204,7 +204,7 @@ export default function Header() {
                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                     </svg>
-                    <span className="text-sm font-medium">Azuris</span>
+                    <span className="text-sm font-medium">Azarus</span>
                   </a>
                 </div>
               )}
@@ -384,7 +384,7 @@ export default function Header() {
                   <svg className="w-5 h-5 text-gray-400" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                   </svg>
-                  <span className="text-sm font-medium">Azuris on X</span>
+                  <span className="text-sm font-medium">Azarus on X</span>
                 </div>
                 <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />

@@ -212,11 +212,11 @@ export default function StakePage() {
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl"></div>
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-orange-500/3 to-purple-500/3 rounded-full blur-3xl"></div>
 
-        {/* Azuris images - scattered throughout */}
+        {/* Azarus images - scattered throughout */}
         <div
           className="absolute right-0 top-1/4 w-48 h-48 lg:w-72 lg:h-72 opacity-[0.06]"
           style={{
-            backgroundImage: 'url(/azuris.png)',
+            backgroundImage: 'url(/azarus.png)',
             backgroundSize: 'contain',
             backgroundRepeat: 'no-repeat',
             backgroundPosition: 'center',
@@ -225,7 +225,7 @@ export default function StakePage() {
         <div
           className="absolute left-0 top-1/2 w-40 h-40 lg:w-56 lg:h-56 opacity-[0.05]"
           style={{
-            backgroundImage: 'url(/azuris.png)',
+            backgroundImage: 'url(/azarus.png)',
             backgroundSize: 'contain',
             backgroundRepeat: 'no-repeat',
             backgroundPosition: 'center',
@@ -235,7 +235,7 @@ export default function StakePage() {
         <div
           className="absolute left-1/4 bottom-20 w-32 h-32 lg:w-48 lg:h-48 opacity-[0.04]"
           style={{
-            backgroundImage: 'url(/azuris.png)',
+            backgroundImage: 'url(/azarus.png)',
             backgroundSize: 'contain',
             backgroundRepeat: 'no-repeat',
             backgroundPosition: 'center',
@@ -244,7 +244,7 @@ export default function StakePage() {
         <div
           className="absolute right-1/4 bottom-1/3 w-28 h-28 lg:w-40 lg:h-40 opacity-[0.03]"
           style={{
-            backgroundImage: 'url(/azuris.png)',
+            backgroundImage: 'url(/azarus.png)',
             backgroundSize: 'contain',
             backgroundRepeat: 'no-repeat',
             backgroundPosition: 'center',
@@ -254,7 +254,7 @@ export default function StakePage() {
         <div
           className="absolute left-10 top-20 w-24 h-24 lg:w-36 lg:h-36 opacity-[0.04]"
           style={{
-            backgroundImage: 'url(/azuris.png)',
+            backgroundImage: 'url(/azarus.png)',
             backgroundSize: 'contain',
             backgroundRepeat: 'no-repeat',
             backgroundPosition: 'center',
@@ -263,7 +263,7 @@ export default function StakePage() {
         <div
           className="absolute right-10 bottom-10 w-36 h-36 lg:w-52 lg:h-52 opacity-[0.05]"
           style={{
-            backgroundImage: 'url(/azuris.png)',
+            backgroundImage: 'url(/azarus.png)',
             backgroundSize: 'contain',
             backgroundRepeat: 'no-repeat',
             backgroundPosition: 'center',
@@ -279,12 +279,12 @@ export default function StakePage() {
       </div>
 
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 border-b border-[#7389ff] bg-gradient-to-r from-[#121637] via-[#1d2456] to-[#26306e] shadow-[0_1px_24px_rgba(115,137,255,0.18)]">
+      <header className="fixed top-0 left-0 right-0 z-50 border-b border-transparent [border-image:linear-gradient(90deg,#7389ff_0%,#7389ff_62%,#ff8a3d_100%)_1] bg-gradient-to-r from-[#121637] via-[#1d2456] to-[#26306e] shadow-[0_1px_24px_rgba(115,137,255,0.18)]">
         <div className="max-w-[1400px] mx-auto px-3 sm:px-4 md:px-6 lg:px-12">
           <div className="flex items-center justify-between h-14 md:h-16">
             <Link href="/" className="flex items-center gap-2">
               <Image
-                src="/azuris.png"
+                src="/azarus.png"
                 alt=""
                 width={36}
                 height={36}
@@ -315,8 +315,8 @@ export default function StakePage() {
           <div className="flex justify-center mb-6">
             <div className="inline-flex items-center gap-2.5 px-4 py-2 bg-gradient-to-r from-orange-500/10 to-purple-500/10 border border-orange-500/20 rounded-full backdrop-blur-sm">
               <div className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-gradient-to-r from-orange-500 to-orange-400"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ember-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-ember-500"></span>
               </div>
               <span className="text-sm font-medium bg-gradient-to-r from-orange-400 to-orange-300 bg-clip-text text-transparent">Under Development</span>
             </div>

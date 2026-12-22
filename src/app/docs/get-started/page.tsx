@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import DocsShell from "@/components/docs/DocsShell";
-import { Azuris, H2 } from "@/components/docs/Bits";
+import { Azarus, H2 } from "@/components/docs/Bits";
 import { PAGES } from "@/lib/docs";
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export default function GetStarted() {
         Press <strong>Connect Wallet</strong> in the top bar and choose <strong>Phantom</strong> or <strong>Solflare</strong>. Connecting only shares your
         public address; GEN never asks for your seed phrase or private key.
       </p>
-      <Azuris><b>Never share your seed phrase.</b> No one from Generative Intelligence will ever ask for it, in a DM, a form or anywhere else.</Azuris>
+      <Azarus><b>Never share your seed phrase.</b> No one from Generative Intelligence will ever ask for it, in a DM, a form or anywhere else.</Azarus>
 
       <H2 id="describe">2. Describe your idea</H2>
       <p>Write what you want the way you&apos;d explain it to a friend. Good descriptions answer three things:</p>

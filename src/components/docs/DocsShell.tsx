@@ -177,7 +177,7 @@ export default function DocsShell({ title, icon, lede, toc, banner, children }: 
         </button>
         <Link href="/" className="docs-brand" aria-label="Generative Intelligence docs home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/azuris.png" alt="" />
+          <img src="/azarus.png" alt="" />
           <b>GENERATIVE INTELLIGENCE</b>
         </Link>
         <button type="button" className="docs-search" onClick={() => setSearch(true)} aria-label="Search the docs">
@@ -228,7 +228,7 @@ export default function DocsShell({ title, icon, lede, toc, banner, children }: 
       </div>
 
       <footer className="docs-foot">
-        Generative Intelligence · $GEN on Solana · Nothing here is financial advice.
+        Generative Intelligence <b>·</b> $GEN on Solana <b>·</b> Nothing here is financial advice.
       </footer>
       {search && <Search onClose={closeSearch} />}
     </div>

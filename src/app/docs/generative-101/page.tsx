@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import DocsShell from "@/components/docs/DocsShell";
-import { Azuris, H2 } from "@/components/docs/Bits";
+import { Azarus, H2 } from "@/components/docs/Bits";
 import { PAGES } from "@/lib/docs";
 
 export const metadata: Metadata = {
@@ -41,7 +41,7 @@ export default function Generative101() {
           </tbody>
         </table>
       </div>
-      <Azuris><b>Start small, then grow.</b> Generate the core first, then add features one request at a time. Smaller steps build cleaner.</Azuris>
+      <Azarus><b>Start small, then grow.</b> Generate the core first, then add features one request at a time. Smaller steps build cleaner.</Azarus>
 
       <H2 id="pipelines">The four pipelines</H2>
       <div className="docs-tablewrap">
