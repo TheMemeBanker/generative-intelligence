@@ -32,6 +32,26 @@ export default function Links() {
         {out(CHART_URL, "CHART", "DexScreener", "Live price and pairs.")}
         {out(SOLSCAN_URL, "EXPLORER", "Solscan", "Holders, supply and transfers.")}
       </div>
+
+      <H2 id="brand">Brand assets</H2>
+      <p>The pixel <strong>G</strong> is the official Generative Intelligence logo. Please use these files as they are: no recolouring, stretching or added effects.</p>
+      <div className="docs-brandbox">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/G-logo-1440.png" alt="The Generative Intelligence G logo" width={1440} height={1440} />
+        <div>
+          <div className="docs-btns" style={{ marginBottom: 12 }}>
+            <a className="docs-btn primary" href="/brand/G-logo-1440.png" download>PNG, 1440 px</a>
+            <a className="docs-btn" href="/brand/g-logo.svg" download>SVG tile</a>
+            <a className="docs-btn" href="/brand/g-mark.svg" download>SVG mark only</a>
+            <a className="docs-btn" href="/brand/G-logo-transparent.png" download>PNG, transparent</a>
+          </div>
+          <div className="docs-swatches">
+            {[["Azure", "#344CEC"], ["Ice", "#A3B2FF"], ["Glint", "#FFF4CF"], ["Night", "#03051A"], ["Ember", "#FF8A3D"]].map(([n, c]) => (
+              <div key={c}><i style={{ background: c }} /><b>{n}</b><code>{c}</code></div>
+            ))}
+          </div>
+        </div>
+      </div>
     </DocsShell>
   );
 }

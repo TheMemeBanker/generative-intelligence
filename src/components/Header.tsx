@@ -46,11 +46,11 @@ export default function Header() {
           {/* Left: Logo */}
           <Link href="/" className="flex items-center gap-2 md:gap-3" aria-label="Generative Intelligence home">
             <Image
-              src="/azarus.png"
+              src="/brand/g-mark.svg"
               alt=""
-              width={36}
-              height={36}
-              className="rounded-md border border-[#2a3166] bg-[#000416] object-cover object-[50%_30%] [image-rendering:pixelated] w-8 h-8 md:w-9 md:h-9"
+              width={32}
+              height={28}
+              className="w-7 h-auto md:w-8 [image-rendering:pixelated] drop-shadow-[0_0_8px_rgba(115,137,255,0.55)]"
             />
             <span className="font-[family-name:var(--font-pixel)] text-[13px] tracking-[0.04em] text-[#fff4cf] hidden sm:inline">GENERATIVE INTELLIGENCE</span>
             <span className="font-[family-name:var(--font-pixel)] text-sm text-[#fff4cf] sm:hidden">GEN</span>

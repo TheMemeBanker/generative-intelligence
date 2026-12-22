@@ -19,13 +19,13 @@ export const metadata: Metadata = {
   description: "Create anything with Generative Intelligence. No coding required. Turn your ideas into working apps and games in minutes.",
   icons: {
     icon: [
-      { url: "/favicon-32.png?v=3", type: "image/png", sizes: "32x32" },
-      { url: "/favicon-16.png?v=3", type: "image/png", sizes: "16x16" },
+      { url: "/favicon-32.png?v=4", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-16.png?v=4", type: "image/png", sizes: "16x16" },
     ],
     apple: [
-      { url: "/apple-touch.png?v=3", sizes: "180x180", type: "image/png" },
+      { url: "/apple-touch.png?v=4", sizes: "180x180", type: "image/png" },
     ],
-    shortcut: "/favicon-32.png?v=3",
+    shortcut: "/favicon-32.png?v=4",
   },
   metadataBase: new URL("https://generativeint.app"),
   openGraph: {
@@ -59,9 +59,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
-        <link rel="icon" href="/favicon-32.png?v=3" type="image/png" sizes="32x32" />
-        <link rel="icon" href="/favicon-16.png?v=3" type="image/png" sizes="16x16" />
-        <link rel="apple-touch-icon" href="/apple-touch.png?v=3" />
+        <link rel="icon" href="/favicon-32.png?v=4" type="image/png" sizes="32x32" />
+        <link rel="icon" href="/favicon-16.png?v=4" type="image/png" sizes="16x16" />
+        <link rel="apple-touch-icon" href="/apple-touch.png?v=4" />
       </head>
       <body className={`${inter.variable} ${pixel.variable} font-sans antialiased`}>
         <Providers>

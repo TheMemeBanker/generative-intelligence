@@ -177,7 +177,7 @@ export default function DocsShell({ title, icon, lede, toc, banner, children }: 
         </button>
         <Link href="/" className="docs-brand" aria-label="Generative Intelligence docs home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/azarus.png" alt="" />
+          <img src="/brand/g-mark.svg" alt="" className="gmark" />
           <b>GENERATIVE INTELLIGENCE</b>
         </Link>
         <button type="button" className="docs-search" onClick={() => setSearch(true)} aria-label="Search the docs">

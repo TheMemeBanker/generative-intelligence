@@ -61,6 +61,7 @@ export const PAGES: DocPage[] = [
     toc: [
       { id: "app", label: "App" },
       { id: "market", label: "Market" },
+      { id: "brand", label: "Brand assets" },
     ],
   },
 ];
