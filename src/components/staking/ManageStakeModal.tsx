@@ -108,9 +108,9 @@ export default function ManageStakeModal({
       <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={handleClose} />
 
       {/* Modal */}
-      <div className="relative bg-[#12121a] border border-[#2a2a3a] rounded-t-2xl sm:rounded-2xl w-full sm:max-w-md sm:mx-4 overflow-hidden max-h-[90vh] overflow-y-auto">
+      <div className="relative bg-[#090c24] border border-[#2a3166] rounded-t-2xl sm:rounded-2xl w-full sm:max-w-md sm:mx-4 overflow-hidden max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between p-4 sm:p-6 border-b border-[#2a2a3a] sticky top-0 bg-[#12121a]">
+        <div className="flex items-center justify-between p-4 sm:p-6 border-b border-[#2a3166] sticky top-0 bg-[#090c24]">
           <h2 className="text-lg sm:text-xl font-bold text-white">Manage Stake</h2>
           <button onClick={handleClose} disabled={isProcessing} className="text-gray-500 hover:text-white transition-colors p-1 disabled:opacity-50">
             <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -130,8 +130,8 @@ export default function ManageStakeModal({
             disabled={isProcessing}
             className={`flex-1 py-2 sm:py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-medium transition-all active:scale-[0.98] disabled:opacity-50 ${
               activeTab === "unstake"
-                ? "bg-orange-500 text-white"
-                : "bg-[#1a1a24] text-gray-400 hover:text-white"
+                ? "bg-orange-500 text-[#050822]"
+                : "bg-[#0e1230] text-gray-400 hover:text-white"
             }`}
           >
             Unstake
@@ -145,8 +145,8 @@ export default function ManageStakeModal({
             disabled={isProcessing}
             className={`flex-1 py-2 sm:py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-medium transition-all active:scale-[0.98] disabled:opacity-50 ${
               activeTab === "claim"
-                ? "bg-orange-500 text-white"
-                : "bg-[#1a1a24] text-gray-400 hover:text-white"
+                ? "bg-orange-500 text-[#050822]"
+                : "bg-[#0e1230] text-gray-400 hover:text-white"
             }`}
           >
             Claim Rewards
@@ -190,7 +190,7 @@ export default function ManageStakeModal({
                   }}
                   placeholder="0.00"
                   disabled={isProcessing}
-                  className="w-full px-3 sm:px-4 py-3 sm:py-4 bg-[#0a0a0f] border border-[#2a2a3a] rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-orange-500/50 transition-colors text-xl sm:text-2xl font-bold disabled:opacity-50"
+                  className="w-full px-3 sm:px-4 py-3 sm:py-4 bg-[#03051a] border border-[#2a3166] rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-orange-500/50 transition-colors text-xl sm:text-2xl font-bold disabled:opacity-50"
                 />
                 <button
                   onClick={handleMaxClick}
@@ -202,7 +202,7 @@ export default function ManageStakeModal({
               </div>
 
               {/* Info Box */}
-              <div className="bg-[#0a0a0f] rounded-xl p-3 sm:p-4 mb-4 sm:mb-6">
+              <div className="bg-[#03051a] rounded-xl p-3 sm:p-4 mb-4 sm:mb-6">
                 <p className="text-gray-500 text-xs sm:text-sm">
                   Unstaking will stop earning rewards on the withdrawn amount.
                 </p>
@@ -214,8 +214,8 @@ export default function ManageStakeModal({
                 disabled={!unstakeAmount || parseFloat(unstakeAmount) <= 0 || parseFloat(unstakeAmount) > stakedAmount || isProcessing}
                 className={`w-full py-3 sm:py-4 rounded-xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 active:scale-[0.98] ${
                   unstakeAmount && parseFloat(unstakeAmount) > 0 && parseFloat(unstakeAmount) <= stakedAmount && !isProcessing
-                    ? "bg-orange-500 hover:bg-orange-600 text-white shadow-lg shadow-orange-500/25"
-                    : "bg-[#2a2a3a] text-gray-500 cursor-not-allowed"
+                    ? "bg-orange-500 hover:bg-orange-400 text-[#050822] shadow-lg shadow-orange-500/25"
+                    : "bg-[#2a3166] text-gray-500 cursor-not-allowed"
                 }`}
               >
                 {isProcessing ? (
@@ -234,7 +234,7 @@ export default function ManageStakeModal({
           ) : (
             <>
               {/* Rewards Balance */}
-              <div className="bg-[#0a0a0f] rounded-xl p-4 sm:p-6 mb-4 sm:mb-6 text-center">
+              <div className="bg-[#03051a] rounded-xl p-4 sm:p-6 mb-4 sm:mb-6 text-center">
                 <p className="text-gray-500 text-xs sm:text-sm mb-1 sm:mb-2">Available Rewards</p>
                 <p className="text-2xl sm:text-3xl font-bold text-orange-500">
                   {pendingRewards.toLocaleString(undefined, { maximumFractionDigits: 4 })} $GEN
@@ -242,7 +242,7 @@ export default function ManageStakeModal({
               </div>
 
               {/* Info Box */}
-              <div className="bg-[#0a0a0f] rounded-xl p-3 sm:p-4 mb-4 sm:mb-6">
+              <div className="bg-[#03051a] rounded-xl p-3 sm:p-4 mb-4 sm:mb-6">
                 <p className="text-gray-500 text-xs sm:text-sm">
                   Rewards are calculated based on 5% APY and added to your wallet when claimed.
                 </p>
@@ -254,8 +254,8 @@ export default function ManageStakeModal({
                 disabled={pendingRewards <= 0 || isProcessing}
                 className={`w-full py-3 sm:py-4 rounded-xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 active:scale-[0.98] ${
                   pendingRewards > 0 && !isProcessing
-                    ? "bg-orange-500 hover:bg-orange-600 text-white shadow-lg shadow-orange-500/25"
-                    : "bg-[#2a2a3a] text-gray-500 cursor-not-allowed"
+                    ? "bg-orange-500 hover:bg-orange-400 text-[#050822] shadow-lg shadow-orange-500/25"
+                    : "bg-[#2a3166] text-gray-500 cursor-not-allowed"
                 }`}
               >
                 {isProcessing ? (

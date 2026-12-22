@@ -20,7 +20,7 @@ export default function PromptPreview({
   const [isInteractive, setIsInteractive] = useState(true);
 
   return (
-    <div className="bg-[#12121a] border border-[#2a2a3a] rounded-2xl p-6 h-full flex flex-col">
+    <div className="bg-[#090c24] border border-[#2a3166] rounded-2xl p-6 h-full flex flex-col">
       {/* Prompt Display */}
       <div className="flex-1">
         <div className="flex items-center gap-3 mb-4">
@@ -39,7 +39,7 @@ export default function PromptPreview({
         </div>
 
         {/* Interactive Toggle */}
-        <div className="flex items-center justify-between mb-6 py-4 border-t border-b border-[#2a2a3a]">
+        <div className="flex items-center justify-between mb-6 py-4 border-t border-b border-[#2a3166]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
               <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
@@ -66,7 +66,7 @@ export default function PromptPreview({
         disabled={!canGenerate || isGenerating}
         className={`w-full py-4 rounded-xl font-bold text-base transition-all flex items-center justify-center gap-3 ${
           canGenerate && !isGenerating
-            ? "bg-orange-500 hover:bg-orange-600 text-white shadow-lg shadow-orange-500/25"
+            ? "bg-orange-500 hover:bg-orange-400 text-[#050822] shadow-lg shadow-orange-500/25"
             : "bg-gray-700 text-gray-400 cursor-not-allowed"
         }`}
       >

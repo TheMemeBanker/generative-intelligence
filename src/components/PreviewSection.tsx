@@ -64,7 +64,7 @@ export default function PreviewSection({
       <div className="max-w-5xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Multi-Agentic Process */}
-          <div className="bg-[#12121a] border border-[#1e1e2e] rounded-xl p-6">
+          <div className="bg-[#090c24] border border-[#1c2147] rounded-xl p-6">
             <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
               <svg
                 className="w-5 h-5 text-purple-400"
@@ -85,7 +85,7 @@ export default function PreviewSection({
             {isGenerating ? (
               <div className="space-y-4">
                 {/* Progress Bar */}
-                <div className="w-full bg-[#1e1e2e] rounded-full h-2 overflow-hidden">
+                <div className="w-full bg-[#1c2147] rounded-full h-2 overflow-hidden">
                   <div
                     className="bg-gradient-to-r from-purple-500 to-pink-500 h-full transition-all duration-500"
                     style={{ width: `${progress}%` }}
@@ -107,7 +107,7 @@ export default function PreviewSection({
                             ? "bg-purple-500/10 border border-purple-500/30"
                             : status === "completed"
                             ? "bg-green-500/10"
-                            : "bg-[#0a0a0f]"
+                            : "bg-[#03051a]"
                         }`}
                       >
                         <div
@@ -116,7 +116,7 @@ export default function PreviewSection({
                               ? "bg-green-500"
                               : status === "active"
                               ? "bg-purple-500 pulse-glow"
-                              : "bg-[#1e1e2e]"
+                              : "bg-[#1c2147]"
                           }`}
                         >
                           {status === "completed" ? (
@@ -183,7 +183,7 @@ export default function PreviewSection({
             ) : (
               <div className="flex flex-col items-center justify-center h-64 text-gray-500">
                 <svg
-                  className="w-16 h-16 mb-4 text-[#1e1e2e]"
+                  className="w-16 h-16 mb-4 text-[#1c2147]"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -201,7 +201,7 @@ export default function PreviewSection({
           </div>
 
           {/* App Preview */}
-          <div className="bg-[#12121a] border border-[#1e1e2e] rounded-xl p-6">
+          <div className="bg-[#090c24] border border-[#1c2147] rounded-xl p-6">
             <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
               <svg
                 className="w-5 h-5 text-purple-400"
@@ -220,8 +220,8 @@ export default function PreviewSection({
             </h2>
 
             {generatedCode ? (
-              <div className="bg-[#0a0a0f] rounded-lg border border-[#1e1e2e] overflow-hidden">
-                <div className="flex items-center gap-2 px-4 py-2 bg-[#1e1e2e] border-b border-[#2e2e3e]">
+              <div className="bg-[#03051a] rounded-lg border border-[#1c2147] overflow-hidden">
+                <div className="flex items-center gap-2 px-4 py-2 bg-[#1c2147] border-b border-[#2e2e3e]">
                   <div className="w-3 h-3 rounded-full bg-red-500" />
                   <div className="w-3 h-3 rounded-full bg-yellow-500" />
                   <div className="w-3 h-3 rounded-full bg-green-500" />
@@ -234,14 +234,14 @@ export default function PreviewSection({
                 </div>
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center h-64 bg-[#0a0a0f] rounded-lg border border-[#1e1e2e]">
+              <div className="flex flex-col items-center justify-center h-64 bg-[#03051a] rounded-lg border border-[#1c2147]">
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="w-3 h-3 rounded-full bg-[#1e1e2e]" />
-                  <div className="w-3 h-3 rounded-full bg-[#1e1e2e]" />
-                  <div className="w-3 h-3 rounded-full bg-[#1e1e2e]" />
+                  <div className="w-3 h-3 rounded-full bg-[#1c2147]" />
+                  <div className="w-3 h-3 rounded-full bg-[#1c2147]" />
+                  <div className="w-3 h-3 rounded-full bg-[#1c2147]" />
                 </div>
                 <svg
-                  className="w-16 h-16 mb-4 text-[#1e1e2e]"
+                  className="w-16 h-16 mb-4 text-[#1c2147]"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"

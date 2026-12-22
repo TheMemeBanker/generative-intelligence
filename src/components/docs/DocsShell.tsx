@@ -5,6 +5,23 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DOC_PAGES, GEN_CA, PAGES, type Icon, type TocItem } from "@/lib/docs";
 import { Chev, DocIcon, Ext } from "./Icons";
+import { useWallet } from "@solana/wallet-adapter-react";
+import { useWalletModal } from "@solana/wallet-adapter-react-ui";
+
+function WalletBtn() {
+  const { connected, publicKey, disconnect } = useWallet();
+  const { setVisible } = useWalletModal();
+  const a = publicKey?.toBase58();
+  return connected && a ? (
+    <button type="button" className="docs-topbtn" onClick={() => disconnect()} title="Disconnect wallet">
+      <span className="dot" />{a.slice(0, 4)}…{a.slice(-4)}
+    </button>
+  ) : (
+    <button type="button" className="docs-topbtn primary" onClick={() => setVisible(true)}>
+      <span className="hide-xs">Connect</span> Wallet
+    </button>
+  );
+}
 
 const norm = (p: string | null) => (p && p !== "/" && !p.endsWith("/") ? `${p}/` : p || "/");
 
@@ -89,7 +106,7 @@ function CopyPage() {
     try { await navigator.clipboard.writeText(text); flash("Copied"); } catch { flash("Copy failed"); }
   };
   return (
-    <div style={{ position: "relative", marginLeft: "auto" }}>
+    <div className="docs-copywrap" style={{ position: "relative", marginLeft: "auto" }}>
       <div className="docs-copy">
         <button type="button" onClick={() => copy("page")} aria-label="Copy this page as text">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
@@ -168,6 +185,8 @@ export default function DocsShell({ title, icon, lede, toc, banner, children }: 
           Search…
           <kbd>⌘ K</kbd>
         </button>
+        <Link href="/create/" className="docs-topbtn ghost">Generate <Ext /></Link>
+        <WalletBtn />
       </header>
 
       {drawer && (

@@ -71,9 +71,9 @@ export default function StakeModal({ isOpen, onClose, onStake, walletBalance }: 
       <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={handleClose} />
 
       {/* Modal */}
-      <div className="relative bg-[#12121a] border border-[#2a2a3a] rounded-t-2xl sm:rounded-2xl w-full sm:max-w-md sm:mx-4 overflow-hidden max-h-[90vh] overflow-y-auto">
+      <div className="relative bg-[#090c24] border border-[#2a3166] rounded-t-2xl sm:rounded-2xl w-full sm:max-w-md sm:mx-4 overflow-hidden max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between p-4 sm:p-6 border-b border-[#2a2a3a] sticky top-0 bg-[#12121a]">
+        <div className="flex items-center justify-between p-4 sm:p-6 border-b border-[#2a3166] sticky top-0 bg-[#090c24]">
           <h2 className="text-lg sm:text-xl font-bold text-white">Stake $GEN</h2>
           <button onClick={handleClose} disabled={isStaking} className="text-gray-500 hover:text-white transition-colors p-1 disabled:opacity-50">
             <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -117,7 +117,7 @@ export default function StakeModal({ isOpen, onClose, onStake, walletBalance }: 
               }}
               placeholder="0.00"
               disabled={isStaking}
-              className="w-full px-3 sm:px-4 py-3 sm:py-4 bg-[#0a0a0f] border border-[#2a2a3a] rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-orange-500/50 transition-colors text-xl sm:text-2xl font-bold disabled:opacity-50"
+              className="w-full px-3 sm:px-4 py-3 sm:py-4 bg-[#03051a] border border-[#2a3166] rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-orange-500/50 transition-colors text-xl sm:text-2xl font-bold disabled:opacity-50"
             />
             <button
               onClick={handleMaxClick}
@@ -129,7 +129,7 @@ export default function StakeModal({ isOpen, onClose, onStake, walletBalance }: 
           </div>
 
           {/* Info */}
-          <div className="bg-[#0a0a0f] rounded-xl p-3 sm:p-4 mb-4 sm:mb-6 space-y-2 sm:space-y-3">
+          <div className="bg-[#03051a] rounded-xl p-3 sm:p-4 mb-4 sm:mb-6 space-y-2 sm:space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-gray-500 text-xs sm:text-sm">APY</span>
               <span className="text-orange-500 font-bold text-sm sm:text-base">5%</span>
@@ -148,8 +148,8 @@ export default function StakeModal({ isOpen, onClose, onStake, walletBalance }: 
             disabled={!amount || parseFloat(amount) <= 0 || isStaking}
             className={`w-full py-3 sm:py-4 rounded-xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 active:scale-[0.98] ${
               amount && parseFloat(amount) > 0 && !isStaking
-                ? "bg-orange-500 hover:bg-orange-600 text-white shadow-lg shadow-orange-500/25"
-                : "bg-[#2a2a3a] text-gray-500 cursor-not-allowed"
+                ? "bg-orange-500 hover:bg-orange-400 text-[#050822] shadow-lg shadow-orange-500/25"
+                : "bg-[#2a3166] text-gray-500 cursor-not-allowed"
             }`}
           >
             {isStaking ? (

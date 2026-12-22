@@ -66,7 +66,7 @@ export default function CreativeIdeas({ onSelectIdea }: CreativeIdeasProps) {
           <button
             key={index}
             onClick={() => onSelectIdea(fullIdeas[idea.text] || idea.text)}
-            className="flex items-center gap-2 px-4 py-2.5 bg-[#1a1a24] border border-[#2a2a3a] rounded-full text-sm text-gray-300 hover:border-orange-500/50 hover:text-white hover:bg-[#1f1f2a] transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 bg-[#0e1230] border border-[#2a3166] rounded-full text-sm text-gray-300 hover:border-orange-500/50 hover:text-white hover:bg-[#1f1f2a] transition-all"
           >
             {getIcon(idea.icon)}
             <span>{idea.text}</span>

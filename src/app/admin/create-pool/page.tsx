@@ -75,7 +75,7 @@ export default function CreatePoolPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0a0a0f] p-8">
+    <main className="min-h-screen bg-[#03051a] p-8">
       <div className="max-w-2xl mx-auto">
         <Link href="/stake" className="text-orange-500 hover:underline mb-8 inline-block">
           ← Back to Staking
@@ -86,7 +86,7 @@ export default function CreatePoolPage() {
           Create a new Streamflow staking pool for $GEN with Token-2022 support.
         </p>
 
-        <div className="bg-[#12121a] border border-[#2a2a3a] rounded-xl p-6 mb-6">
+        <div className="bg-[#090c24] border border-[#2a3166] rounded-xl p-6 mb-6">
           <h2 className="text-xl font-semibold text-white mb-4">Pool Configuration</h2>
 
           <div className="space-y-3 text-sm">
@@ -114,14 +114,14 @@ export default function CreatePoolPage() {
               <span className="text-gray-400">Permissionless:</span>
               <span className="text-green-500">Yes</span>
             </div>
-            <div className="flex justify-between items-center pt-3 border-t border-[#2a2a3a] mt-3">
+            <div className="flex justify-between items-center pt-3 border-t border-[#2a3166] mt-3">
               <span className="text-gray-400">Pool Nonce:</span>
               <div className="flex items-center gap-2">
                 <input
                   type="number"
                   value={nonce}
                   onChange={(e) => setNonce(parseInt(e.target.value) || 0)}
-                  className="w-32 bg-[#0a0a0f] border border-[#2a2a3a] rounded px-2 py-1 text-white text-right"
+                  className="w-32 bg-[#03051a] border border-[#2a3166] rounded px-2 py-1 text-white text-right"
                 />
                 <button
                   onClick={() => setNonce(Math.floor(Math.random() * 255))}
@@ -160,7 +160,7 @@ export default function CreatePoolPage() {
                 </a>
               </div>
             </div>
-            <div className="mt-4 p-3 bg-[#0a0a0f] rounded-lg">
+            <div className="mt-4 p-3 bg-[#03051a] rounded-lg">
               <p className="text-yellow-400 text-sm font-semibold mb-2">Next Steps:</p>
               <ol className="text-gray-300 text-sm space-y-1 list-decimal list-inside">
                 <li>Copy the Pool ID above</li>
@@ -176,8 +176,8 @@ export default function CreatePoolPage() {
           disabled={isCreating}
           className={`w-full py-4 rounded-xl font-bold text-base transition-all flex items-center justify-center gap-2 ${
             isCreating
-              ? "bg-[#2a2a3a] text-gray-500 cursor-not-allowed"
-              : "bg-orange-500 hover:bg-orange-600 text-white"
+              ? "bg-[#2a3166] text-gray-500 cursor-not-allowed"
+              : "bg-orange-500 hover:bg-orange-400 text-[#050822]"
           }`}
         >
           {isCreating ? (

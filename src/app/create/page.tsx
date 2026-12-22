@@ -43,7 +43,7 @@ export default function Home() {
   }, [connected, setVisible]);
 
   return (
-    <main className="min-h-screen bg-[#0a0a0f]">
+    <main className="min-h-screen bg-[#03051a]">
       <Header />
       <LoginModal isOpen={isLoginModalOpen} onClose={() => setIsLoginModalOpen(false)} />
 
@@ -81,8 +81,14 @@ export default function Home() {
           }}
         />
         <div className="max-w-[1400px] mx-auto text-center relative z-10">
+          <div className="relative mx-auto mb-4 h-[86px] w-[66px] md:h-[104px] md:w-[80px]">
+            <div className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(115,137,255,0.45),transparent_70%)] az-glow" aria-hidden="true" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/azuris.png" alt="Azuris" className="relative h-full w-full rounded-lg border border-[#2a3166] bg-[#000416] object-cover [image-rendering:pixelated]" />
+          </div>
+          <div className="font-[family-name:var(--font-pixel)] text-[11px] md:text-xs tracking-[0.12em] text-orange-500 mb-3">THE GENERATOR</div>
           <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 md:mb-4 px-2">
-            Imagine It. Describe It. <span className="text-orange-500">Generate It.</span>
+            Imagine It. Describe It. <span className="bg-gradient-to-r from-[#a3b2ff] to-[#fff4cf] bg-clip-text text-transparent">Generate It.</span>
           </h1>
           <p className="text-gray-400 text-sm md:text-base lg:text-lg max-w-3xl mx-auto px-2">
             Your vision, our intelligence. From concept to creation in minutes—no code, no limits.
@@ -196,7 +202,7 @@ export default function Home() {
                 canGenerate={canGenerate}
                 onGenerate={handleGenerate}
               />
-              <div className="bg-[#12121a] border border-[#2a2a3a] rounded-2xl p-6">
+              <div className="bg-[#090c24] border border-[#2a3166] rounded-2xl p-6">
                 <CreativeIdeas onSelectIdea={handleSelectIdea} />
               </div>
             </div>

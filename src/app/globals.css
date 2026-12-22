@@ -1,14 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0f;
+  --background: #03051a;
   --foreground: #ffffff;
-  --card-bg: #12121a;
-  --card-border: #1e1e2e;
-  --accent: #8b5cf6;
-  --accent-hover: #7c3aed;
+  --card-bg: #090c24;
+  --card-border: #1c2147;
+  --accent: #7389ff;
+  --accent-hover: #a3b2ff;
   --muted: #71717a;
   --success: #22c55e;
+}
+
+/* Azuris palette. The app components were written against Tailwind's orange /
+   purple / pink scales; remapping those scales here re-themes every utility
+   (bg-orange-500, from-purple-500, ...) in one place. */
+@theme {
+  --color-orange-300: #c5cfff;
+  --color-orange-400: #a3b2ff;
+  --color-orange-500: #7389ff;
+  --color-orange-600: #5b70e6;
+  --color-orange-700: #4a5cc9;
+  --color-purple-300: #fff8e0;
+  --color-purple-400: #fff4cf;
+  --color-purple-500: #f2e3b0;
+  --color-purple-600: #d9c78f;
+  --color-purple-700: #b8a56e;
+  --color-pink-400: #c5cfff;
+  --color-pink-500: #9aa8ff;
+  --color-pink-600: #8494f2;
+  --color-pink-700: #6f7fe0;
 }
 
 @theme inline {
@@ -151,11 +171,17 @@ body {
 .docs-brand img { width: 34px; height: 34px; border-radius: 6px; image-rendering: pixelated; border: 1px solid var(--d-line-2); object-fit: cover; object-position: 50% 30%; background: #000416; }
 .docs-brand b { font-family: var(--font-pixel); font-size: 13px; letter-spacing: 0.04em; color: var(--d-glow); }
 .docs-search {
-  margin-left: auto; display: flex; align-items: center; gap: 10px; width: min(300px, 46vw); height: 38px; padding: 0 10px 0 12px;
+  margin-left: auto; display: flex; align-items: center; gap: 10px; width: min(300px, 34vw); height: 38px; padding: 0 10px 0 12px;
   border: 1px solid var(--d-line-2); border-radius: 10px; background: rgba(3, 5, 26, 0.45); color: var(--d-ink-2); font-size: 14px; cursor: pointer;
 }
 .docs-search:hover { border-color: var(--d-azure); color: var(--d-ink); }
 .docs-search kbd { margin-left: auto; font-family: inherit; font-size: 11px; border: 1px solid var(--d-line-2); border-radius: 5px; padding: 1px 6px; color: var(--d-muted); }
+.docs-topbtn { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 650; white-space: nowrap; flex-shrink: 0; border: 1px solid var(--d-line-2); background: rgba(3, 5, 26, 0.45); color: var(--d-ink); cursor: pointer; }
+.docs-topbtn:hover { border-color: var(--d-azure); }
+.docs-topbtn.primary { background: var(--d-azure); border-color: var(--d-azure); color: #050822; }
+.docs-topbtn.primary:hover { background: var(--d-azure-2); }
+.docs-topbtn .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+.docs-topbtn svg { width: 14px; height: 14px; }
 .docs-burger { display: none; width: 40px; height: 38px; border: 1px solid var(--d-line-2); border-radius: 10px; background: transparent; color: var(--d-ink); }
 .docs-grid { display: grid; grid-template-columns: 270px minmax(0, 1fr) 250px; max-width: 1460px; margin: 0 auto; }
 .docs-side { position: sticky; top: 60px; align-self: start; height: calc(100vh - 60px); overflow-y: auto; padding: 30px 20px 40px 32px; }
@@ -175,6 +201,7 @@ body {
 .docs-title h1 { font-size: clamp(28px, 4vw, 38px); font-weight: 800; letter-spacing: 0.01em; text-transform: uppercase; margin: 0; line-height: 1.1; }
 .docs-copy { margin-left: auto; display: inline-flex; border: 1px solid var(--d-line-2); border-radius: 8px; overflow: hidden; flex-shrink: 0; }
 .docs-copy button { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; background: var(--d-panel); color: var(--d-ink-2); font-size: 13px; border: 0; cursor: pointer; }
+.docs-copy svg { width: 15px; height: 15px; }
 .docs-copy button + button { border-left: 1px solid var(--d-line-2); padding: 0 8px; }
 .docs-copy button:hover { color: var(--d-ink); background: var(--d-panel-2); }
 .docs-copy-menu { position: absolute; right: 0; top: 38px; z-index: 30; min-width: 190px; padding: 6px; border: 1px solid var(--d-line-2); border-radius: 10px; background: var(--d-panel); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
@@ -188,7 +215,9 @@ body {
 .docs-prose h2 a.anchor { margin-left: 8px; color: var(--d-muted); opacity: 0; font-weight: 400; }
 .docs-prose h2:hover a.anchor { opacity: 1; }
 .docs-prose h3 { font-size: 17px; font-weight: 700; margin: 26px 0 8px; color: var(--d-azure-2); }
-.docs-prose ul, .docs-prose ol { margin: 0 0 18px; padding-left: 22px; }
+.docs-prose ul, .docs-prose ol { margin: 0 0 18px; padding-left: 24px; }
+.docs-prose ul { list-style: disc; }
+.docs-prose ol { list-style: decimal; }
 .docs-prose li { margin: 6px 0; }
 .docs-prose ul li::marker { color: var(--d-azure); }
 .docs-prose ol li::marker { color: var(--d-azure); font-weight: 700; }
@@ -250,16 +279,26 @@ a.docs-card:hover { border-color: var(--d-azure); }
 @media (max-width: 960px) {
   .docs-grid { grid-template-columns: minmax(0, 1fr); }
   .docs-side { display: none; }
-  .docs-burger { display: inline-flex; align-items: center; justify-content: center; }
+  .docs-topbtn { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 650; white-space: nowrap; flex-shrink: 0; border: 1px solid var(--d-line-2); background: rgba(3, 5, 26, 0.45); color: var(--d-ink); cursor: pointer; }
+.docs-topbtn:hover { border-color: var(--d-azure); }
+.docs-topbtn.primary { background: var(--d-azure); border-color: var(--d-azure); color: #050822; }
+.docs-topbtn.primary:hover { background: var(--d-azure-2); }
+.docs-topbtn .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+.docs-topbtn svg { width: 14px; height: 14px; }
+.docs-burger { display: inline-flex; align-items: center; justify-content: center; }
   .docs-cards { grid-template-columns: 1fr; }
 }
+@media (max-width: 760px) { .docs-topbtn.ghost { display: none; } }
 @media (max-width: 560px) {
-  .docs-top { padding: 0 12px; gap: 10px; }
+  .docs-top { padding: 0 12px; gap: 8px; }
+  .docs-search { width: 40px; padding: 0; justify-content: center; font-size: 0; gap: 0; }
+  .docs-topbtn { padding: 0 11px; font-size: 13px; }
+  .hide-xs { display: none; }
   .docs-brand b { display: none; }
   .docs-search kbd { display: none; }
   .docs-title { flex-wrap: wrap; margin-top: 26px; }
   .docs-title svg { width: 28px; height: 28px; }
-  .docs-copy { margin-left: 0; }
+  .docs-copywrap { display: none; }
   .docs-pn { grid-template-columns: 1fr; }
   .docs-prose { font-size: 16px; }
   .docs-ca { flex-wrap: wrap; }

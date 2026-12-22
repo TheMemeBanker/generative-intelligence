@@ -2,7 +2,7 @@
 
 export default function InfoPanel() {
   return (
-    <div className="bg-[#12121a] border border-[#2a2a3a] rounded-2xl p-6">
+    <div className="bg-[#090c24] border border-[#2a3166] rounded-2xl p-6">
       <div className="flex items-center gap-3 mb-4">
         <div className="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center">
           <svg className="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">

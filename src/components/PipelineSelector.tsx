@@ -16,7 +16,7 @@ const pipelines: Pipeline[] = [
     name: "Normal Pipeline",
     description: "Balanced speed and quality. Takes 3-5 minutes for comprehensive app generation.",
     tag: "Recommended",
-    tagColor: "bg-orange-500 text-white",
+    tagColor: "bg-orange-500 text-[#050822]",
   },
   {
     id: "fast",
@@ -48,7 +48,7 @@ interface PipelineSelectorProps {
 
 export default function PipelineSelector({ selected, onSelect }: PipelineSelectorProps) {
   return (
-    <div className="bg-[#12121a] border border-[#2a2a3a] rounded-2xl p-6">
+    <div className="bg-[#090c24] border border-[#2a3166] rounded-2xl p-6">
       <div className="flex items-center gap-3 mb-4">
         <div className="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center">
           <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -69,7 +69,7 @@ export default function PipelineSelector({ selected, onSelect }: PipelineSelecto
             className={`flex items-start gap-4 p-4 rounded-xl cursor-pointer transition-all ${
               selected === pipeline.id
                 ? "bg-orange-500/10 border-2 border-orange-500/50"
-                : "bg-[#0a0a0f] border-2 border-transparent hover:border-[#2a2a3a]"
+                : "bg-[#03051a] border-2 border-transparent hover:border-[#2a3166]"
             }`}
           >
             <input
