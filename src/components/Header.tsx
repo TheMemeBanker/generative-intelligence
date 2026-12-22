@@ -159,9 +159,8 @@ export default function Header() {
 
             {/* Docs */}
             <a
-              href="https://docs.alchemistai.app/docs"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/"
+              aria-label="Docs"
               className="p-3 text-gray-400 hover:text-white transition-colors rounded-lg hover:bg-[#1e1e2e]"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -348,9 +347,7 @@ export default function Header() {
             <div className="bg-[#12121a] rounded-xl p-4">
               <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Links</h3>
               <a
-                href="https://docs.alchemistai.app/docs"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/"
                 className="flex items-center justify-between py-2 text-gray-300"
                 onClick={closeMobileMenu}
               >

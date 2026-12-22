@@ -1,0 +1,68 @@
+// Single source for the docs sidebar, search index and prev/next links.
+export const GEN_CA = "7uerT1tMCury3t6HHhAMbBmq7t75dP9H4T9ug8AKpump"; // verified on-chain 2026-12-22: Token-2022 "Generative Intelligence"/GEN, 6 dec, mint+freeze authority revoked
+export const PUMP_URL = `https://pump.fun/coin/${GEN_CA}`;
+export const JUP_URL = `https://jup.ag/swap/SOL-${GEN_CA}`;
+export const CHART_URL = `https://dexscreener.com/solana/${GEN_CA}`;
+export const SOLSCAN_URL = `https://solscan.io/token/${GEN_CA}`;
+
+export type Icon = "wand" | "rocket" | "flask" | "bolt" | "coins" | "link";
+export type TocItem = { id: string; label: string };
+export type DocPage = { href: string; title: string; icon: Icon; external?: boolean; toc: TocItem[] };
+
+export const PAGES: DocPage[] = [
+  {
+    href: "/",
+    title: "Introduction",
+    icon: "wand",
+    toc: [
+      { id: "what-it-is", label: "What Generative Intelligence is" },
+      { id: "how-it-works", label: "How a build happens" },
+      { id: "who-its-for", label: "Who it is for" },
+    ],
+  },
+  {
+    href: "/docs/get-started/",
+    title: "Get Started",
+    icon: "rocket",
+    toc: [
+      { id: "connect", label: "1. Connect a wallet" },
+      { id: "describe", label: "2. Describe your idea" },
+      { id: "pipeline", label: "3. Pick a pipeline" },
+      { id: "generate", label: "4. Generate and refine" },
+    ],
+  },
+  {
+    href: "/docs/generative-101/",
+    title: "Generative 101",
+    icon: "flask",
+    toc: [
+      { id: "anatomy", label: "Anatomy of a good prompt" },
+      { id: "examples", label: "Vague vs specific" },
+      { id: "pipelines", label: "The four pipelines" },
+      { id: "iterate", label: "Iterating" },
+    ],
+  },
+  { href: "/create/", title: "Generate Now!", icon: "bolt", external: true, toc: [] },
+  {
+    href: "/docs/token/",
+    title: "Token $GEN",
+    icon: "coins",
+    toc: [
+      { id: "contract", label: "Contract address" },
+      { id: "facts", label: "On-chain facts" },
+      { id: "buy", label: "Where to buy" },
+      { id: "stake", label: "Staking" },
+    ],
+  },
+  {
+    href: "/docs/links/",
+    title: "Related Links",
+    icon: "link",
+    toc: [
+      { id: "app", label: "App" },
+      { id: "market", label: "Market" },
+    ],
+  },
+];
+
+export const DOC_PAGES = PAGES.filter((p) => !p.external);

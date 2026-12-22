@@ -1,208 +1,60 @@
-"use client";
+import type { Metadata } from "next";
+import Link from "next/link";
+import DocsShell from "@/components/docs/DocsShell";
+import { AzurisBanner, PipelineFigure } from "@/components/docs/Banner";
+import { Azuris, H2 } from "@/components/docs/Bits";
+import { PAGES } from "@/lib/docs";
 
-import { useState, useCallback } from "react";
-import { useWallet } from "@solana/wallet-adapter-react";
-import { useWalletModal } from "@solana/wallet-adapter-react-ui";
-import Header from "@/components/Header";
-import InfoPanel from "@/components/InfoPanel";
-import PipelineSelector, { PipelineType } from "@/components/PipelineSelector";
-import CreativeIdeas from "@/components/CreativeIdeas";
-import PromptPreview from "@/components/PromptPreview";
-import LoginModal from "@/components/LoginModal";
+export const metadata: Metadata = {
+  title: "Introduction · Generative Intelligence Docs",
+  description: "Generative Intelligence turns plain-language ideas into working apps and games. Start here.",
+};
 
-export default function Home() {
-  const { connected } = useWallet();
-  const { setVisible } = useWalletModal();
+const page = PAGES[0];
 
-  // Login modal state (for non-wallet features)
-  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-
-  // Form state
-  const [prompt, setPrompt] = useState("");
-  const [selectedPipeline, setSelectedPipeline] = useState<PipelineType>("normal");
-
-  // Generation state
-  const [isGenerating, setIsGenerating] = useState(false);
-
-  // Check if user can generate
-  const canGenerate = prompt.trim().length > 0 && !isGenerating;
-
-  // Handle idea selection
-  const handleSelectIdea = useCallback((idea: string) => {
-    setPrompt(idea);
-  }, []);
-
-  // Handle generate - requires wallet connection
-  const handleGenerate = useCallback(() => {
-    if (!connected) {
-      setVisible(true);
-    } else {
-      // For now, show login modal for app-specific features
-      setIsLoginModalOpen(true);
-    }
-  }, [connected, setVisible]);
-
+export default function Introduction() {
   return (
-    <main className="min-h-screen bg-[#0a0a0f]">
-      <Header />
-      <LoginModal isOpen={isLoginModalOpen} onClose={() => setIsLoginModalOpen(false)} />
+    <DocsShell title="Introduction" icon={page.icon} toc={page.toc} lede="Welcome to Generative Intelligence." banner={<AzurisBanner />}>
+      <p>
+        Every app starts as a sentence. <strong>Generative Intelligence</strong> takes that sentence, whether it&apos;s a game idea, a tool you
+        wish existed or a weekend experiment, and turns it into working software. You describe it. GEN builds it. You don&apos;t write a line of code.
+      </p>
+      <Azuris>
+        <b>Azuris</b> is the keeper of the lattice, the quiet watcher who appears throughout these docs. Look for this face when there is
+        something worth remembering.
+      </Azuris>
 
-      {/* Hero Section */}
-      <section className="pt-20 md:pt-24 pb-6 md:pb-10 px-4 md:px-6 lg:px-12 relative overflow-hidden">
-        {/* Azuris - hero right */}
-        <div
-          className="absolute right-0 top-1/2 -translate-y-1/2 w-64 h-64 lg:w-96 lg:h-96 opacity-[0.07] pointer-events-none"
-          style={{
-            backgroundImage: 'url(/azuris.png)',
-            backgroundSize: 'contain',
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'center',
-          }}
-        />
-        {/* Azuris - hero left */}
-        <div
-          className="absolute left-0 top-1/3 w-48 h-48 lg:w-72 lg:h-72 opacity-[0.05] pointer-events-none"
-          style={{
-            backgroundImage: 'url(/azuris.png)',
-            backgroundSize: 'contain',
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'center',
-            transform: 'scaleX(-1)',
-          }}
-        />
-        {/* Azuris - hero top center */}
-        <div
-          className="absolute left-1/2 -translate-x-1/2 top-0 w-32 h-32 lg:w-48 lg:h-48 opacity-[0.03] pointer-events-none"
-          style={{
-            backgroundImage: 'url(/azuris.png)',
-            backgroundSize: 'contain',
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'center',
-          }}
-        />
-        <div className="max-w-[1400px] mx-auto text-center relative z-10">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 md:mb-4 px-2">
-            Imagine It. Describe It. <span className="text-orange-500">Generate It.</span>
-          </h1>
-          <p className="text-gray-400 text-sm md:text-base lg:text-lg max-w-3xl mx-auto px-2">
-            Your vision, our intelligence. From concept to creation in minutes—no code, no limits.
-          </p>
-        </div>
-      </section>
+      <H2 id="what-it-is">What Generative Intelligence is</H2>
+      <p>
+        GEN is a prompt-to-app studio. You write what you want in plain words, choose a <strong>pipeline</strong> (the engine that plans, writes
+        and checks the code) and GEN produces an app you can preview and refine. Ideas that took a team a week become something you can try in minutes.
+      </p>
+      <div className="docs-cards">
+        <div className="docs-card"><div className="k">DESCRIBE</div><h4>Plain language in</h4><p>No frameworks, no setup. A clear paragraph is the whole spec.</p></div>
+        <div className="docs-card"><div className="k">GENERATE</div><h4>Working code out</h4><p>Pipelines plan the structure, write it and test it before you see it.</p></div>
+        <div className="docs-card"><div className="k">ITERATE</div><h4>Refine by talking</h4><p>Ask for changes the way you&apos;d ask a teammate, and the build updates.</p></div>
+      </div>
 
-      {/* Main Content - Two Column Layout */}
-      <section className="px-4 md:px-6 lg:px-12 pb-8 md:pb-12 relative">
-        {/* Azuris - bottom left */}
-        <div
-          className="absolute left-0 bottom-0 w-48 h-48 lg:w-72 lg:h-72 opacity-[0.06] pointer-events-none"
-          style={{
-            backgroundImage: 'url(/azuris.png)',
-            backgroundSize: 'contain',
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'center',
-            transform: 'scaleX(-1)',
-          }}
-        />
-        {/* Azuris - top right */}
-        <div
-          className="absolute right-10 top-20 w-40 h-40 lg:w-56 lg:h-56 opacity-[0.05] pointer-events-none"
-          style={{
-            backgroundImage: 'url(/azuris.png)',
-            backgroundSize: 'contain',
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'center',
-          }}
-        />
-        {/* Azuris - center left */}
-        <div
-          className="absolute left-20 top-1/2 -translate-y-1/2 w-36 h-36 lg:w-52 lg:h-52 opacity-[0.04] pointer-events-none"
-          style={{
-            backgroundImage: 'url(/azuris.png)',
-            backgroundSize: 'contain',
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'center',
-          }}
-        />
-        {/* Azuris - bottom right */}
-        <div
-          className="absolute right-0 bottom-20 w-44 h-44 lg:w-64 lg:h-64 opacity-[0.05] pointer-events-none"
-          style={{
-            backgroundImage: 'url(/azuris.png)',
-            backgroundSize: 'contain',
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'center',
-            transform: 'scaleX(-1)',
-          }}
-        />
-        {/* Azuris - mid center */}
-        <div
-          className="absolute left-1/2 -translate-x-1/2 top-1/3 w-28 h-28 lg:w-40 lg:h-40 opacity-[0.03] pointer-events-none"
-          style={{
-            backgroundImage: 'url(/azuris.png)',
-            backgroundSize: 'contain',
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'center',
-          }}
-        />
-        {/* Azuris - bottom center */}
-        <div
-          className="absolute left-1/3 bottom-10 w-32 h-32 lg:w-48 lg:h-48 opacity-[0.04] pointer-events-none"
-          style={{
-            backgroundImage: 'url(/azuris.png)',
-            backgroundSize: 'contain',
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'center',
-            transform: 'scaleX(-1)',
-          }}
-        />
-        {/* Azuris - top left */}
-        <div
-          className="absolute left-5 top-10 w-24 h-24 lg:w-36 lg:h-36 opacity-[0.04] pointer-events-none"
-          style={{
-            backgroundImage: 'url(/azuris.png)',
-            backgroundSize: 'contain',
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'center',
-          }}
-        />
-        {/* Azuris - right center */}
-        <div
-          className="absolute right-1/4 top-2/3 w-28 h-28 lg:w-44 lg:h-44 opacity-[0.03] pointer-events-none"
-          style={{
-            backgroundImage: 'url(/azuris.png)',
-            backgroundSize: 'contain',
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'center',
-            transform: 'scaleX(-1)',
-          }}
-        />
-        <div className="max-w-[1400px] mx-auto relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-8">
-            {/* Left Column */}
-            <div className="space-y-4 md:space-y-6">
-              <InfoPanel />
-              <PipelineSelector
-                selected={selectedPipeline}
-                onSelect={setSelectedPipeline}
-              />
-            </div>
+      <H2 id="how-it-works">How a build happens</H2>
+      <figure className="docs-fig">
+        <div className="frame"><PipelineFigure /></div>
+        <figcaption>Prompt, pipeline, result.</figcaption>
+      </figure>
+      <ol>
+        <li><strong>You describe the idea.</strong> What it is, who uses it, what it should do first.</li>
+        <li><strong>A pipeline takes over.</strong> It breaks the idea into parts, writes them and checks that they run together.</li>
+        <li><strong>You get a preview.</strong> Try it, then ask for changes until it feels right.</li>
+      </ol>
 
-            {/* Right Column */}
-            <div className="space-y-4 md:space-y-6">
-              <PromptPreview
-                prompt={prompt}
-                onPromptChange={setPrompt}
-                isGenerating={isGenerating}
-                canGenerate={canGenerate}
-                onGenerate={handleGenerate}
-              />
-              <div className="bg-[#12121a] border border-[#2a2a3a] rounded-2xl p-6">
-                <CreativeIdeas onSelectIdea={handleSelectIdea} />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+      <H2 id="who-its-for">Who it is for</H2>
+      <ul>
+        <li><strong>Creators</strong> who have ideas but no time to learn a stack.</li>
+        <li><strong>Builders</strong> who want a working prototype before they commit.</li>
+        <li><strong>Communities</strong> that want small games and tools of their own.</li>
+      </ul>
+      <p>
+        New here? Go to <Link className="link" href="/docs/get-started/">Get Started</Link>, or jump straight into the <Link className="link" href="/create/">generator</Link>.
+      </p>
+    </DocsShell>
   );
 }
