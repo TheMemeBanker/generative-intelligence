@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DOC_PAGES, GEN_CA, PAGES, type Icon, type TocItem } from "@/lib/docs";
 import { Chev, DocIcon, Ext } from "./Icons";
+import CaStrip from "@/components/CaStrip";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@solana/wallet-adapter-react-ui";
 
@@ -207,6 +208,7 @@ export default function DocsShell({ title, icon, lede, toc, banner, children }: 
 
         <main className="docs-main">
           <article className="docs-article">
+            {path !== "/" && path !== "/docs/token/" && path !== "/docs/token" && <CaStrip className="docs-ca-mobile" />}
             {banner && <figure className="docs-fig"><div className="frame">{banner}</div></figure>}
             <div className="docs-title">
               <DocIcon name={icon} />

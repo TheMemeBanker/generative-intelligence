@@ -9,6 +9,7 @@ import PipelineSelector, { PipelineType } from "@/components/PipelineSelector";
 import CreativeIdeas from "@/components/CreativeIdeas";
 import PromptPreview from "@/components/PromptPreview";
 import LoginModal from "@/components/LoginModal";
+import CaStrip from "@/components/CaStrip";
 
 export default function Home() {
   const { connected } = useWallet();
@@ -93,6 +94,7 @@ export default function Home() {
           <p className="text-gray-400 text-sm md:text-base lg:text-lg max-w-3xl mx-auto px-2">
             Your vision, our intelligence. From concept to creation in minutes—no code, no limits.
           </p>
+          <CaStrip className="mx-auto mt-5 max-w-[720px]" />
         </div>
       </section>
 

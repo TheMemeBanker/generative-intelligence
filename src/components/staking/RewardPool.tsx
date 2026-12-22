@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ALCH_CA, ALCH_CHART_URL, ALCH_POOL_TOKEN_ACCOUNT, ALCH_POOL_VERIFIED, ALCH_POOL_WALLET, ALCH_SOLSCAN_URL, POOL_SOLSCAN_URL } from "@/lib/docs";
+import { CHART_URL, GEN_CA, JUP_URL, ALCH_CA, ALCH_CHART_URL, ALCH_POOL_TOKEN_ACCOUNT, ALCH_POOL_VERIFIED, ALCH_POOL_WALLET, ALCH_SOLSCAN_URL, POOL_SOLSCAN_URL } from "@/lib/docs";
 
 // publicnode answers browser (CORS) requests for getAccountInfo; the public
 // mainnet-beta endpoint returns 403 to browser origins, so it is only a fallback.
@@ -101,11 +101,12 @@ export default function RewardPool() {
           held in a public wallet that anyone can check on-chain at any time.
         </p>
         <div className="mt-5 grid gap-3">
+          {GEN_CA && <Addr k="$GENERATE contract (you stake)" v={GEN_CA} links={[["Buy", JUP_URL], ["Chart", CHART_URL]]} />}
           <Addr k="Reward pool wallet" v={ALCH_POOL_WALLET} links={[["Solscan", POOL_SOLSCAN_URL]]} />
           <Addr k="$ALCH contract" v={ALCH_CA} links={[["Chart", ALCH_CHART_URL], ["Solscan", ALCH_SOLSCAN_URL]]} />
         </div>
         <p className="mt-4 text-xs leading-relaxed text-[#6d71a0]">
-          Reward rates and staking terms will be published before staking opens. The $GENERATE contract address is coming soon; only trust the one posted on this site.
+          Reward rates and staking terms will be published before staking opens. Only trust contract addresses posted on this site.
           Nothing here is financial advice.
         </p>
       </div>

@@ -352,3 +352,14 @@ a.docs-card:hover { border-color: var(--d-azure); }
   .docs-prose { font-size: 16px; }
   .docs-ca { flex-wrap: wrap; }
 }
+
+/* $GENERATE contract strip (used on docs, generator and staking pages) */
+.ca-strip { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 10px 10px 14px; border: 1px solid #2a3166; border-left: 2px solid #ff8a3d; border-radius: 12px; background: #090c24; text-align: left; }
+.ca-strip .ca-k { font-family: var(--font-pixel), monospace; font-size: 11px; letter-spacing: 0.1em; color: #ff8a3d; white-space: nowrap; }
+.ca-strip .ca-v { flex: 1 1 260px; min-width: 0; font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #fff4cf; overflow-wrap: anywhere; background: none; border: 0; padding: 0; }
+.ca-strip .ca-acts { display: flex; gap: 6px; flex-shrink: 0; }
+.ca-strip button, .ca-strip a { display: inline-flex; align-items: center; height: 32px; padding: 0 11px; border-radius: 8px; border: 1px solid #2a3166; background: #0e1230; color: #ecebf7 !important; font-size: 12.5px; font-weight: 650; cursor: pointer; text-decoration: none; border-bottom-color: #2a3166 !important; }
+.ca-strip button:hover, .ca-strip a:hover { border-color: #7389ff !important; }
+.ca-strip a.buy { background: #7389ff; border-color: #7389ff !important; color: #050822 !important; }
+.docs-ca-mobile { display: none; margin: 0 0 18px; }
+@media (max-width: 960px) { .docs-ca-mobile { display: flex; } }

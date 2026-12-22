@@ -3,6 +3,7 @@ import Link from "next/link";
 import DocsShell from "@/components/docs/DocsShell";
 import { AzarusBanner, PipelineFigure } from "@/components/docs/Banner";
 import { Azarus, H2 } from "@/components/docs/Bits";
+import CaStrip from "@/components/CaStrip";
 import { PAGES } from "@/lib/docs";
 
 export const metadata: Metadata = {
@@ -15,7 +16,8 @@ const page = PAGES[0];
 export default function Introduction() {
   return (
     <DocsShell title="Introduction" icon={page.icon} toc={page.toc} lede="Welcome to Generative Intelligence." banner={<AzarusBanner />}>
-      <p>
+      <CaStrip />
+      <p style={{ marginTop: 22 }}>
         Every app starts as a sentence. <strong>Generative Intelligence</strong> takes that sentence, whether it&apos;s a game idea, a tool you
         wish existed or a weekend experiment, and turns it into working software. You describe it. GEN builds it. You don&apos;t write a line of code.
       </p>
