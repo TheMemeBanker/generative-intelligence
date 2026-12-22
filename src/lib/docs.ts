@@ -6,6 +6,18 @@ export const JUP_URL = GEN_CA ? `https://jup.ag/swap/SOL-${GEN_CA}` : "";
 export const CHART_URL = GEN_CA ? `https://dexscreener.com/solana/${GEN_CA}` : "";
 export const SOLSCAN_URL = GEN_CA ? `https://solscan.io/token/${GEN_CA}` : "";
 
+// $ALCH (Alchemist AI) is the staking reward token. Verified on-chain 2026-12-22:
+// SPL Token, 6 decimals, ~999.95M supply, mint + freeze authority revoked.
+export const ALCH_CA = "HNg5PYJmtqcmzXrv6S9zP1CDKk5BgDuyFBxbvNApump";
+// Wallet holding the $ALCH set aside to fund $GENERATE staking rewards.
+// Verified 2026-12-22: 241,016,051.93 $ALCH in token account EhAjzQQ9…vMmP.
+export const ALCH_POOL_WALLET = "CLNEVwuSAiGsvPtE74yLhda4beNfd8qfZXVKkUcAJZDL";
+export const ALCH_POOL_TOKEN_ACCOUNT = "EhAjzQQ923JfWcmQJvX5PiXjeBufeF4m9fkCVhsDvMmP"; // the pool wallet's $ALCH token account
+export const ALCH_POOL_VERIFIED = 241016051.93;
+export const ALCH_CHART_URL = `https://dexscreener.com/solana/${ALCH_CA}`;
+export const ALCH_SOLSCAN_URL = `https://solscan.io/token/${ALCH_CA}`;
+export const POOL_SOLSCAN_URL = `https://solscan.io/account/${ALCH_POOL_WALLET}`;
+
 export type Icon = "wand" | "rocket" | "flask" | "bolt" | "coins" | "link";
 export type TocItem = { id: string; label: string };
 export type DocPage = { href: string; title: string; nav?: string; icon: Icon; external?: boolean; toc: TocItem[] };
@@ -53,7 +65,7 @@ export const PAGES: DocPage[] = [
       { id: "contract", label: "Contract address" },
       { id: "facts", label: "On-chain facts" },
       { id: "buy", label: "Where to buy" },
-      { id: "stake", label: "Staking" },
+      { id: "stake", label: "Staking: earn $ALCH" },
     ],
   },
   {

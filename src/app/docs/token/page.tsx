@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import DocsShell from "@/components/docs/DocsShell";
 import { Azarus, CopyCA, H2 } from "@/components/docs/Bits";
-import { CHART_URL, GEN_CA, JUP_URL, PAGES, PUMP_URL, SOLSCAN_URL } from "@/lib/docs";
+import { ALCH_CA, ALCH_CHART_URL, ALCH_POOL_WALLET, CHART_URL, GEN_CA, JUP_URL, PAGES, POOL_SOLSCAN_URL, PUMP_URL, SOLSCAN_URL } from "@/lib/docs";
 
 export const metadata: Metadata = {
   title: "Token $GENERATE · Generative Intelligence Docs",
@@ -49,10 +49,25 @@ export default function Token() {
         <p>Buy links go live with the contract address. Nothing to buy yet.</p>
       )}
 
-      <H2 id="stake">Staking</H2>
+      <H2 id="stake">Staking: earn $ALCH</H2>
       <p>
-        $GENERATE staking is being prepared. Follow progress on the <Link className="link" href="/stake/">staking page</Link>. Nothing on this site is a promise of
-        returns, and nothing here is financial advice.
+        Stake <strong>$GENERATE</strong> and earn <strong>$ALCH</strong>, the Alchemist AI token. <strong>241M $ALCH</strong> (about 24% of its supply) has been set
+        aside in a public wallet to fund staking rewards. Anyone can check that balance on-chain at any time.
+      </p>
+      <div className="docs-tablewrap">
+        <table className="docs-table">
+          <tbody>
+            <tr><td>You stake</td><td>$GENERATE</td></tr>
+            <tr><td>You earn</td><td>$ALCH</td></tr>
+            <tr><td>Reward pool</td><td>241,016,051 $ALCH (verified on-chain 22 Dec 2026)</td></tr>
+            <tr><td>Pool wallet</td><td><a className="link" href={POOL_SOLSCAN_URL} target="_blank" rel="noopener noreferrer"><code>{ALCH_POOL_WALLET}</code></a></td></tr>
+            <tr><td>$ALCH contract</td><td><a className="link" href={ALCH_CHART_URL} target="_blank" rel="noopener noreferrer"><code>{ALCH_CA}</code></a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        See the live pool balance on the <Link className="link" href="/stake/">staking page</Link>. Reward rates and terms will be published before staking opens.
+        Nothing on this site is a promise of returns, and nothing here is financial advice.
       </p>
     </DocsShell>
   );

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import RewardPool from "@/components/staking/RewardPool";
 
 // Detailed Alchemy Flask SVG Component
 const AlchemyFlaskIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
@@ -353,7 +354,7 @@ export default function StakePage() {
 
             {/* Description */}
             <p className="text-gray-400 text-base sm:text-lg mb-10 max-w-md mx-auto leading-relaxed">
-              We&apos;re crafting something extraordinary. Stake your <span className="text-orange-400 font-semibold">$GENERATE</span> tokens to transmute them into <span className="text-purple-400 font-semibold">$ALCH</span> rewards through our exclusive partnership with Alchemist AI.
+              Stake your <span className="text-orange-400 font-semibold">$GENERATE</span> and earn <span className="text-purple-400 font-semibold">$ALCH</span>, the Alchemist AI token. 241M $ALCH has been set aside to fund the rewards.
             </p>
 
             {/* Features Preview */}
@@ -363,7 +364,7 @@ export default function StakePage() {
                   <StakingIcon className="w-6 h-6" />
                 </div>
                 <h3 className="text-white font-semibold text-sm mb-1.5">Stake $GENERATE</h3>
-                <p className="text-gray-500 text-xs leading-relaxed">Secure your tokens in our protocol</p>
+                <p className="text-gray-500 text-xs leading-relaxed">Lock your $GENERATE in the staking pool</p>
               </div>
 
               <div className="group bg-gradient-to-b from-[#03051a]/80 to-[#03051a]/40 border border-[#2a3166] hover:border-purple-500/30 rounded-xl p-5 transition-all duration-300">
@@ -371,7 +372,7 @@ export default function StakePage() {
                   <RewardsIcon className="w-6 h-6" />
                 </div>
                 <h3 className="text-white font-semibold text-sm mb-1.5">Earn $ALCH</h3>
-                <p className="text-gray-500 text-xs leading-relaxed">Receive exclusive reward distributions</p>
+                <p className="text-gray-500 text-xs leading-relaxed">Rewards paid from the 241M $ALCH pool</p>
               </div>
 
               <div className="group bg-gradient-to-b from-[#03051a]/80 to-[#03051a]/40 border border-[#2a3166] hover:border-green-500/30 rounded-xl p-5 transition-all duration-300">
@@ -382,6 +383,8 @@ export default function StakePage() {
                 <p className="text-gray-500 text-xs leading-relaxed">Unlock exclusive ecosystem features</p>
               </div>
             </div>
+
+            <RewardPool />
 
             {/* Progress Indicator */}
             <div className="mb-8">
@@ -416,11 +419,11 @@ export default function StakePage() {
           <div className="mt-10 flex items-center justify-center gap-3">
             <div className="flex items-center gap-2.5 px-5 py-2.5 bg-gradient-to-r from-[#090c24] to-[#14121a] border border-[#2a3166] rounded-full">
               <Image
-                src="/logo.png"
-                alt="GEN"
-                width={22}
-                height={22}
-                className="rounded-full"
+                src="/brand/g-mark.svg"
+                alt=""
+                width={20}
+                height={18}
+                className="[image-rendering:pixelated]"
               />
               <span className="text-orange-400 text-sm font-medium">$GENERATE</span>
             </div>
