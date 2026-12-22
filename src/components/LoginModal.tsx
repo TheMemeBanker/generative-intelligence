@@ -60,7 +60,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
             </div>
             <div className="rounded-xl border border-[#1c2147] bg-[#060925] p-3">
               <div className="text-[11px] uppercase tracking-wider text-[#6d71a0]">$GENERATE balance</div>
-              <div className="mt-1 font-mono text-sm text-[#fff4cf]">{balance === null ? "CA soon" : balance.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
+              <div className="mt-1 font-mono text-sm text-[#fff4cf]">{balance === null ? "…" : balance.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
             </div>
           </div>
           <div className="mt-6 flex flex-col gap-2 sm:flex-row">

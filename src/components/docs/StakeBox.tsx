@@ -56,7 +56,7 @@ function Form({ balance, onStake, busy, status, setStatus }: {
               </div>
             </td>
           </tr>
-          <tr><td>Your balance</td><td>{!connected ? "Connect a wallet" : balance === null ? "Available once the $GENERATE CA is live" : `${balance.toLocaleString(undefined, { maximumFractionDigits: 2 })} $GENERATE`}</td></tr>
+          <tr><td>Your balance</td><td>{!connected ? "Connect a wallet" : balance === null ? "Reading balance…" : `${balance.toLocaleString(undefined, { maximumFractionDigits: 2 })} $GENERATE`}</td></tr>
           <tr><td>You earn</td><td>$ALCH</td></tr>
           <tr><td>Reward pool</td><td>{Math.floor(ALCH_POOL_VERIFIED).toLocaleString()} $ALCH</td></tr>
         </tbody>

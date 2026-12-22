@@ -3,7 +3,7 @@ import Link from "next/link";
 import DocsShell from "@/components/docs/DocsShell";
 import { Azarus, CopyCA, H2 } from "@/components/docs/Bits";
 import StakeBox from "@/components/docs/StakeBox";
-import { ALCH_CA, ALCH_CHART_URL, ALCH_POOL_WALLET, CHART_URL, GEN_CA, JUP_URL, PAGES, POOL_SOLSCAN_URL, PUMP_URL, SOLSCAN_URL } from "@/lib/docs";
+import { ALCH_CA, ALCH_CHART_URL, ALCH_POOL_WALLET, CHART_URL, GEN_CA, GEN_FACTS, JUP_URL, PAGES, POOL_SOLSCAN_URL, PUMP_URL, SOLSCAN_URL } from "@/lib/docs";
 
 export const metadata: Metadata = {
   title: "Token $GENERATE · Generative Intelligence Docs",
@@ -30,11 +30,25 @@ export default function Token() {
           </div>
         </div>
       )}
-      <Azarus><b>Watch for fakes.</b> Until the address appears on this page, any token calling itself $GENERATE is not ours. Once it is posted, check it character for character before you buy.</Azarus>
+      {GEN_CA ? <Azarus><b>Watch for fakes.</b> Copycat tokens reuse the name and ticker. If an address doesn&apos;t match the one above character for character, it isn&apos;t $GENERATE.</Azarus> : <Azarus><b>Watch for fakes.</b> Until the address appears on this page, any token calling itself $GENERATE is not ours.</Azarus>}
 
       <H2 id="facts">On-chain facts</H2>
       {GEN_CA ? (
-        <p>Verify supply, authorities and holders yourself on <a className="link" href={SOLSCAN_URL} target="_blank" rel="noopener noreferrer">Solscan</a>.</p>
+        <>
+          <div className="docs-tablewrap">
+            <table className="docs-table">
+              <tbody>
+                <tr><td>Name / ticker</td><td>{GEN_FACTS.name} / {GEN_FACTS.ticker}</td></tr>
+                <tr><td>Chain</td><td>Solana ({GEN_FACTS.program} program)</td></tr>
+                <tr><td>Decimals</td><td>{GEN_FACTS.decimals}</td></tr>
+                <tr><td>Total supply</td><td>{GEN_FACTS.supply}</td></tr>
+                <tr><td>Mint authority</td><td>Revoked: no new $GENERATE can ever be minted</td></tr>
+                <tr><td>Freeze authority</td><td>Revoked: no wallet can be frozen</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Checked on-chain {GEN_FACTS.verified}. Verify any of it yourself on <a className="link" href={SOLSCAN_URL} target="_blank" rel="noopener noreferrer">Solscan</a>.</p>
+        </>
       ) : (
         <p>Supply, decimals and authority details will be listed here, checked on-chain, as soon as the contract is live.</p>
       )}

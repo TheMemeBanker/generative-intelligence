@@ -2,9 +2,11 @@
 // site can be fully static (GitHub Pages). Uses keyless, CORS-friendly public RPCs —
 // no secrets, no server needed.
 import { GEN_CA as GEN_TOKEN_MINT } from "@/lib/docs";
+// The QuickNode endpoint (same one the wallet connection uses) answers browser
+// requests; api.mainnet-beta returns 403 to browser origins, so it is a last resort.
 const RPC_ENDPOINTS = [
+  "https://docs-demo.solana-mainnet.quiknode.pro/",
   "https://api.mainnet-beta.solana.com",
-  "https://rpc.ankr.com/solana",
 ];
 
 export async function getGenBalance(wallet: string): Promise<number | null> {
@@ -36,5 +38,5 @@ export async function getGenBalance(wallet: string): Promise<number | null> {
       /* try next endpoint */
     }
   }
-  return 0;
+  return null; // could not read: callers show "unavailable", never a fake 0
 }

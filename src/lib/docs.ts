@@ -1,6 +1,16 @@
 // Single source for the docs sidebar, search index and prev/next links.
-// $GENERATE contract address. Empty = "CA coming soon" everywhere on the site.
-export const GEN_CA = "";
+// $GENERATE contract address. Single source for the whole site.
+// Verified on-chain 2026-12-22: Token-2022, "Generative Intelligence" / GENERATE,
+// 6 decimals, 1,000,000,000 supply, mint + freeze authority revoked.
+export const GEN_CA = "EiemwEZu21VoGoNbLqHSdWgm4mdedYcSgtsHDxCFpump";
+export const GEN_FACTS = {
+  name: "Generative Intelligence",
+  ticker: "GENERATE",
+  program: "Token-2022",
+  decimals: 6,
+  supply: "1,000,000,000",
+  verified: "22 Dec 2026",
+};
 export const PUMP_URL = GEN_CA ? `https://pump.fun/coin/${GEN_CA}` : "";
 export const JUP_URL = GEN_CA ? `https://jup.ag/swap/SOL-${GEN_CA}` : "";
 export const CHART_URL = GEN_CA ? `https://dexscreener.com/solana/${GEN_CA}` : "";
