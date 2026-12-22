@@ -18,6 +18,13 @@ export const ALCH_CHART_URL = `https://dexscreener.com/solana/${ALCH_CA}`;
 export const ALCH_SOLSCAN_URL = `https://solscan.io/token/${ALCH_CA}`;
 export const POOL_SOLSCAN_URL = `https://solscan.io/account/${ALCH_POOL_WALLET}`;
 
+// Streamflow stake pool for $GENERATE (stake $GENERATE, rewards in $ALCH).
+// Empty until a pool for the $GENERATE mint exists. The old pool 3utHz…B56Z was
+// created for the removed CA and must not be used. Staking transactions are only
+// possible when BOTH GEN_CA and STAKE_POOL_ID are set (and verified on-chain).
+export const STAKE_POOL_ID = "";
+export const STAKING_LIVE = Boolean(GEN_CA && STAKE_POOL_ID);
+
 export type Icon = "wand" | "rocket" | "flask" | "bolt" | "coins" | "link";
 export type TocItem = { id: string; label: string };
 export type DocPage = { href: string; title: string; nav?: string; icon: Icon; external?: boolean; toc: TocItem[] };

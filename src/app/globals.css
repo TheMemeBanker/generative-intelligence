@@ -272,6 +272,27 @@ a.docs-card:hover { border-color: var(--d-azure); }
 .docs-swatches i { display: block; height: 26px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 4px; }
 .docs-swatches code { font-size: 11.5px; padding: 0; background: none; border: 0; color: var(--d-ink-2); }
 @media (max-width: 640px) { .docs-brandbox { grid-template-columns: 1fr; } .docs-brandbox img { width: 100%; height: auto; max-width: 280px; } }
+.stakebox { margin: 4px 0 26px; padding: 18px; border: 1px solid var(--d-line-2); border-radius: 14px; background: radial-gradient(ellipse at 50% 0%, rgba(115, 137, 255, 0.12), transparent 60%), var(--d-panel); }
+.stakebox-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.stakebox-head .k { font-family: var(--font-pixel); font-size: 11px; letter-spacing: 0.12em; color: var(--d-ember); }
+.stakebox-head b { font-size: 17px; }
+.stakebox-head .pill { margin-left: auto; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--d-line-2); color: var(--d-ember-2); }
+.stakebox-head .pill.on { color: #4ade80; border-color: rgba(74, 222, 128, 0.4); }
+.stakebox-table { margin: 0 0 16px; }
+.stakebox-table td:first-child { width: 38%; color: var(--d-ink-2); font-weight: 600; }
+.stakebox-input { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 6px 0 14px; border: 1px solid var(--d-line-2); border-radius: 10px; background: var(--d-bg); }
+.stakebox-input:focus-within { border-color: var(--d-azure); box-shadow: 0 0 0 3px rgba(115, 137, 255, 0.18); }
+.stakebox-input input { flex: 1; min-width: 0; height: 100%; background: transparent; border: 0; outline: none; color: #fff; font-size: 18px; font-family: ui-monospace, Menlo, monospace; }
+.stakebox-input .unit { font-size: 13px; font-weight: 650; color: var(--d-azure-2); }
+.stakebox-input .max { height: 32px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--d-line-2); background: var(--d-panel-2); color: var(--d-ink); font-size: 12px; font-weight: 700; cursor: pointer; }
+.stakebox-input .max:disabled { opacity: 0.4; cursor: default; }
+.stakebox-go { width: 100%; height: 50px; font-size: 16px; letter-spacing: 0.06em; }
+.stakebox-go:disabled { opacity: 0.7; cursor: wait; }
+.stakebox-status { min-height: 20px; margin: 12px 0 0 !important; font-size: 14px; line-height: 1.55; color: var(--d-ink-2); }
+.stakebox-status.info { color: var(--d-ember-2); }
+.stakebox-status.ok { color: #4ade80; }
+.stakebox-status.err { color: #ff8f8f; }
+@media (max-width: 560px) { .stakebox-table td:first-child { width: auto; white-space: normal; } .stakebox-table tr { display: grid; } .stakebox-table td { border-bottom: 0; padding: 6px 4px; } .stakebox-table tr { border-bottom: 1px solid var(--d-line); padding: 6px 0; } }
 .docs-pn { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--d-line); }
 .docs-pn a { padding: 14px 16px; border: 1px solid var(--d-line); border-radius: 12px; }
 .docs-pn a:hover { border-color: var(--d-azure); }

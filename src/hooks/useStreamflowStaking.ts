@@ -7,8 +7,9 @@ import { SolanaStakingClient } from "@streamflow/staking";
 import { ICluster } from "@streamflow/common";
 import BN from "bn.js";
 
-// Your Streamflow staking pool ID
-export const STAKING_POOL_ID = "3utHzQgUhQjYR7UUGmW9CEPKuVcBzbH5uHRHG4niB56Z";
+// Streamflow stake pool: single source in src/lib/docs.ts (empty until the $GENERATE pool exists)
+import { ALCH_CA, STAKE_POOL_ID as STAKING_POOL_ID } from "@/lib/docs";
+export { STAKING_POOL_ID };
 
 // $GENERATE token mint address
 export { GEN_CA as GEN_TOKEN_MINT } from "@/lib/docs";
@@ -353,7 +354,7 @@ export function useStreamflowStaking(): UseStreamflowStakingReturn {
           stakePoolMint: genMint(),
           depositNonce: entry.nonce,
           rewardPoolNonce: rewardPool.account.nonce || 0,
-          rewardMint: genMint(),
+          rewardMint: new PublicKey(ALCH_CA), // rewards are paid in $ALCH
           rewardPoolType: "fixed",
           tokenProgramId: new PublicKey(TOKEN_2022_PROGRAM_ID), // $GENERATE uses Token-2022
         },

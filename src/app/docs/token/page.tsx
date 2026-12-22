@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import DocsShell from "@/components/docs/DocsShell";
 import { Azarus, CopyCA, H2 } from "@/components/docs/Bits";
+import StakeBox from "@/components/docs/StakeBox";
 import { ALCH_CA, ALCH_CHART_URL, ALCH_POOL_WALLET, CHART_URL, GEN_CA, JUP_URL, PAGES, POOL_SOLSCAN_URL, PUMP_URL, SOLSCAN_URL } from "@/lib/docs";
 
 export const metadata: Metadata = {
@@ -54,6 +55,7 @@ export default function Token() {
         Stake <strong>$GENERATE</strong> and earn <strong>$ALCH</strong>, the Alchemist AI token. <strong>241M $ALCH</strong> (about 24% of its supply) has been set
         aside in a public wallet to fund staking rewards. Anyone can check that balance on-chain at any time.
       </p>
+      <StakeBox />
       <div className="docs-tablewrap">
         <table className="docs-table">
           <tbody>
